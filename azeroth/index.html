@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azeroth Kalauz – WoW: Forever</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the game's own interface – carved stone, gold trim, red buttons, quest-log parchment; confident fan site, dependable reference.
+   IDEA: the page behaves like the WoW UI: frames are stone panels, tiers are item-quality colours, builds sit on quest parchment, level bars are XP bars.
+   PICTURE: an SVG night vista of Azeroth – layered mountains, a walled keep, a world tree, the moon and Zephras Isle floating in the wind.
+   COLOUR and TYPE: dark stone ground in both themes, UI gold #ffd100 and trim #c8a24a, button red, parchment for builds; Cinzel titles, Alegreya Sans body, Alegreya for parchment.
+   LAYOUT: hero vista + key facts, sticky stone bar, then tiers, builds, classes, compare, finder, races, matrix, dungeons, sources. */
+:root{color-scheme:dark;--bg:#0c0a10;--stone:#1a1620;--stone2:#231d2b;--trim:#c8a24a;--trim2:#6e5530;--y:#ffd100;--ink:#f2ead8;--mute:#b9ad9a;--tip:#0a0c1e;--tipb:#6d6d8c;--red:#7a1c12;--red2:#4a0c07;--leg:#ff8000;--epic:#b048f8;--rare:#3d8bff;--unc:#1eff00;--com:#ffffff;--art:#e6cc80;--up:#3ce35a;--down:#ff4d4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(ellipse at 50% 0%,rgba(80,50,110,.25),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .62 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--bg)}
+h1,h2,h3,h4{font-family:Cinzel,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;color:var(--y);text-shadow:0 2px 0 #000,0 0 22px rgba(255,170,0,.25)}
+.band{padding:clamp(34px,5vw,72px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}
+.frame{background:linear-gradient(180deg,var(--stone2),var(--stone));border:2px solid var(--trim2);border-radius:8px;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px rgba(200,162,74,.45),0 12px 30px rgba(0,0,0,.55);position:relative}
+.frame::before,.frame::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6dc8c,#8a6a2a 60%,#3a2a10);top:-5px;left:-4px;box-shadow:0 1px 2px #000}
+.frame::after{left:auto;right:-4px}
+.tip{background:rgba(10,12,30,.95);border:1px solid var(--tipb);border-radius:6px;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #262844,0 10px 24px rgba(0,0,0,.5)}
+.orn{display:block;width:200px;height:16px;margin:12px 0 4px;color:var(--trim)}
+.lead{color:var(--mute);max-width:70ch;margin:10px 0 22px}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:5px;border:1px solid var(--trim);background:linear-gradient(180deg,#8a2416,var(--red) 45%,var(--red2));color:var(--y);font-weight:700;text-shadow:0 1px 0 #000;box-shadow:inset 0 1px 0 rgba(255,160,120,.35),0 2px 0 #000;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.2)}
+.btn[aria-pressed=true]{background:linear-gradient(180deg,#d14a26,#a1301a 45%,#6e1a0d);color:#fff;box-shadow:inset 0 0 10px rgba(255,200,80,.6),0 0 0 1px #000,0 0 12px rgba(255,180,0,.35)}
+select,input[type=search]{min-height:44px;padding:8px 12px;border-radius:5px;border:1px solid var(--trim2);background:#110e16;font-size:16px;box-shadow:inset 0 1px 4px #000}
+.btn:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,.por:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.ico{width:1.25em;height:1.25em;flex:none;vertical-align:-.25em}
+html{overflow-x:clip;scroll-padding-top:76px;scroll-behavior:smooth}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-WA" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 4l12 12M20 4L8 16M14 18l4-4M6 14l4 4M3 21l3-3M21 21l-3-3"/></symbol>
+    <symbol id="ic-PA" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="6" y="3" width="12" height="7" rx="1.5"/><path d="M12 10v11M9 21h6"/></symbol>
+    <symbol id="ic-HU" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 3c7 3 7 15 0 18M7 3v18M4 12h16M17 9l3 3-3 3"/></symbol>
+    <symbol id="ic-RO" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2 4v8h-4V6zM8 14h8M12 14v5M10 21h4"/></symbol>
+    <symbol id="ic-PR" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="ic-SH" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+    <symbol id="ic-MA" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
+    <symbol id="ic-WL" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3 0-6 1-8z"/></symbol>
+    <symbol id="ic-DR" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l9-9"/></symbol>
+    <symbol id="orn" viewBox="0 0 200 16"><path d="M0 8h82M118 8h200" stroke="currentColor"/><path d="M100 1l7 7-7 7-7-7z" fill="currentColor"/><path d="M100 4l4 4-4 4-4-4z" fill="#0c0a10"/><circle cx="86" cy="8" r="2.5" fill="currentColor"/><circle cx="114" cy="8" r="2.5" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#070512 0%,#1a0e34 45%,#2a1640 70%,#0c0a10 100%);border-bottom:3px solid var(--trim2);box-shadow:0 1px 0 var(--trim)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;min-height:clamp(400px,46vw,560px);position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:800;background:linear-gradient(180deg,#fff6c8 0%,#ffd100 45%,#b8860b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 18px rgba(255,170,0,.35))}
+.hero .sub{display:block;font:700 clamp(18px,2.2vw,26px) Cinzel,serif;color:#e8dcc0;margin-top:10px;text-shadow:0 2px 0 #000}
+.hero p{color:#e2d8c4;max-width:46ch;font-size:18px;margin:16px 0 18px;text-shadow:0 1px 2px #000}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:470px}
+.fact{padding:10px 14px}.fact b{display:block;font:800 22px Cinzel,serif;color:var(--y);text-shadow:0 1px 0 #000}.fact span{font-size:14px;color:var(--mute)}
+.fact.cd{grid-column:1/-1}.fact.cd b{color:var(--leg)}
+.lang{position:absolute;top:14px;right:max(4vw,14px);display:flex;gap:6px;z-index:3}
+.scene{width:100%;height:auto;display:block;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 46%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 46%,#000 62%,transparent 100%)}
+.isle{animation:bob 7s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.fog{animation:drift 30s linear infinite}@keyframes drift{to{transform:translateX(-200px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:64px}.scene{max-width:540px;margin:0 auto;order:-1}}
+</style>
+<header class="hero band">
+  <div class="lang" role="group" aria-label="Language">
+    <button class="btn" data-lang="hu" aria-pressed="true">Magyar</button>
+    <button class="btn" data-lang="en" aria-pressed="false">English</button>
+  </div>
+  <div class="wrap">
+    <div>
+      <h1 data-t="title">Azeroth Kalauz</h1>
+      <span class="sub" data-t="subtitle">World of Warcraft: Forever</span>
+      <p data-t="intro">A klasszikus Azeroth új élete. Tier listek, buildek minden spechez, kasztválasztó, minden faj a faji képességeivel, és a teljes dungeon- és raidkalauz.</p>
+      <div class="facts">
+        <div class="fact frame"><b>60</b><span data-t="fLevel">maximális szint · 51 talentpont</span></div>
+        <div class="fact frame"><b>9 · 27</b><span data-t="fRace">kaszt · spec</span></div>
+        <div class="fact frame"><b>35</b><span data-t="fDung">dungeon, ebből 9 új</span></div>
+        <div class="fact frame"><b>10 · 20 · 40</b><span data-t="fRaid">fős raidek</span></div>
+        <div class="fact frame cd"><b id="cd">–</b><span data-t="fCd">a raidek nyitásáig (dec. 9., 24:00 magyar idő)</span></div>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 640 420" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#fff0b0"/><stop offset=".4" stop-color="#ffcf5a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+        <radialGradient id="moon" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".7" stop-color="#f3d47a"/><stop offset="1" stop-color="#c9952c"/></radialGradient>
+        <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3278"/><stop offset="1" stop-color="#22153e"/></linearGradient>
+        <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e1d52"/><stop offset="1" stop-color="#150d28"/></linearGradient>
+        <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1130"/><stop offset="1" stop-color="#0a0712"/></linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4160"/><stop offset="1" stop-color="#1c1626"/></linearGradient>
+        <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b54a0"/><stop offset="1" stop-color="#1a1030"/></linearGradient>
+        <linearGradient id="wind" x1="0" x2="1"><stop offset="0" stop-color="#b9a0ff" stop-opacity="0"/><stop offset=".5" stop-color="#e2d6ff" stop-opacity=".8"/><stop offset="1" stop-color="#b9a0ff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="torch"><stop offset="0" stop-color="#ffe08a"/><stop offset=".3" stop-color="#ff9a2a" stop-opacity=".8"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient>
+        <path id="tw" d="M0-9 L1.5 0 L0 9 L-1.5 0Z"/>
+        <path id="pine" d="M0 0 L-8 0 L0-24 L8 0Z"/>
+        <g id="tower"><rect x="-11" y="-70" width="22" height="70" fill="url(#wall)" stroke="#000" stroke-opacity=".4"/><path d="M-15-70 L0-100 L15-70Z" fill="#2a5aa8"/><path d="M-15-70 L0-100 L0-70Z" fill="#3a74d0"/><rect x="-3" y="-52" width="6" height="11" rx="3" fill="#ffd36a"/></g>
+      </defs>
+      <g fill="#fff" opacity=".8"><use href="#tw" x="40" y="40"/><use href="#tw" x="470" y="26"/><use href="#tw" x="600" y="120"/><use href="#tw" x="140" y="90" transform="scale(.7)"/><use href="#tw" x="360" y="56" transform="scale(.6)"/><use href="#tw" x="300" y="22"/><use href="#tw" x="560" y="60" transform="scale(.5)"/></g>
+      <circle cx="270" cy="130" r="128" fill="url(#glow)"/>
+      <circle cx="270" cy="130" r="62" fill="url(#moon)"/>
+      <circle cx="250" cy="116" r="9" fill="#d9a63c" opacity=".45"/><circle cx="290" cy="150" r="6" fill="#d9a63c" opacity=".4"/><circle cx="282" cy="104" r="4" fill="#d9a63c" opacity=".35"/>
+      <path d="M0 300 L60 220 L110 250 L180 170 L250 240 L320 190 L400 250 L470 180 L540 230 L600 190 L640 220 L640 420 L0 420Z" fill="url(#m1)"/>
+      <path d="M180 170 L200 196 L190 194 L172 182Z M470 180 L490 204 L478 200Z" fill="#cfc4ee" opacity=".55"/>
+      <g class="isle">
+        <path d="M440 98 Q512 82 584 98 L566 120 Q536 174 512 196 Q492 168 462 122Z" fill="url(#rock)" stroke="#d6c6ff" stroke-opacity=".35"/>
+        <path d="M440 98 Q512 82 584 98 Q512 112 440 98Z" fill="#74b884"/>
+        <path d="M494 94 L494 58 L502 36 L510 58 L510 92Z" fill="#3a2a6a" stroke="#ffd100" stroke-opacity=".5"/>
+        <path d="M526 96 L526 72 L532 60 L538 72 L538 96Z" fill="#3a2a6a" stroke="#ffd100" stroke-opacity=".4"/>
+        <rect x="499" y="64" width="6" height="10" rx="3" fill="#ffd36a"/>
+        <path d="M400 138 Q490 126 636 146" stroke="url(#wind)" stroke-width="2" fill="none"/>
+        <path d="M420 158 Q500 148 630 166" stroke="url(#wind)" stroke-width="1.5" fill="none"/>
+      </g>
+      <path d="M0 330 L80 280 L150 300 L240 262 L330 300 L420 270 L520 300 L640 268 L640 420 L0 420Z" fill="url(#m2)"/>
+      <g transform="translate(80 312)">
+        <path d="M0 0 C-4-40 6-70 -2-110" stroke="#2a1d3a" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-4" cy="-122" rx="58" ry="34" fill="#1f3a3c"/><ellipse cx="-30" cy="-110" rx="34" ry="22" fill="#24484a"/><ellipse cx="22" cy="-108" rx="36" ry="22" fill="#1b3335"/><ellipse cx="-6" cy="-140" rx="34" ry="20" fill="#2c5658"/>
+        <g fill="#c9f2d6" opacity=".7"><circle cx="-30" cy="-120" r="2"/><circle cx="10" cy="-134" r="1.6"/><circle cx="30" cy="-110" r="1.8"/><circle cx="-12" cy="-100" r="1.4"/></g>
+      </g>
+      <g transform="translate(360 340)">
+        <rect x="-110" y="-38" width="220" height="38" fill="url(#wall)" stroke="#000" stroke-opacity=".4"/>
+        <g fill="url(#wall)"><rect x="-110" y="-46" width="14" height="8"/><rect x="-86" y="-46" width="14" height="8"/><rect x="-62" y="-46" width="14" height="8"/><rect x="48" y="-46" width="14" height="8"/><rect x="72" y="-46" width="14" height="8"/><rect x="96" y="-46" width="14" height="8"/></g>
+        <use href="#tower" x="-110"/><use href="#tower" x="110"/>
+        <g transform="translate(0 0) scale(1.35)"><use href="#tower"/></g>
+        <path d="M-16 0 L-16-22 Q0-36 16-22 L16 0Z" fill="#120c1a"/>
+        <circle cx="-30" cy="-26" r="14" fill="url(#torch)"/><circle cx="30" cy="-26" r="14" fill="url(#torch)"/>
+      </g>
+      <path d="M0 360 Q160 336 320 352 T640 344 L640 420 L0 420Z" fill="url(#m3)"/>
+      <g fill="#0b0814"><use href="#pine" x="20" y="366"/><use href="#pine" x="42" y="362"/><use href="#pine" x="190" y="356"/><use href="#pine" x="560" y="350"/><use href="#pine" x="584" y="354"/><use href="#pine" x="610" y="350"/></g>
+      <g class="fog" opacity=".35"><path d="M0 330 Q100 318 200 330 T400 330 T600 330 T800 330 T1000 330 L1000 350 L0 350Z" fill="#b8a8e0"/></g>
+    </svg>
+  </div>
+</header>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#2b241f,#15110e);border-bottom:2px solid var(--trim2);box-shadow:0 1px 0 var(--trim),0 6px 16px rgba(0,0,0,.6)}
+nav.top .wrap{display:flex;gap:4px;padding:6px max(4vw,14px);overflow-x:auto;scrollbar-width:none}
+nav.top a{flex:none;color:var(--y);text-decoration:none;padding:9px 13px;border-radius:4px;min-height:44px;display:inline-flex;align-items:center;font:700 15px Cinzel,serif;text-shadow:0 1px 0 #000;border:1px solid transparent}
+nav.top a:hover{border-color:var(--trim2);background:rgba(200,162,74,.1)}
+</style>
+<nav class="top" aria-label="Sections"><div class="wrap">
+  <a href="#tier" data-t="nTier">Tier list</a><a href="#builds" data-t="nBuilds">Buildek</a><a href="#classes" data-t="nClasses">Kasztok</a><a href="#compare" data-t="nCompare">Összehasonlítás</a><a href="#finder" data-t="nFinder">Kasztválasztó</a><a href="#races" data-t="nRaces">Fajok</a><a href="#matrix" data-t="nMatrix">Táblázat</a><a href="#dungeons" data-t="nDung">Dungeonok</a><a href="#sources" data-t="nSrc">Források</a>
+</div></nav>
+
+<style>
+.tgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:16px}
+.board{overflow:hidden;padding:0}
+.trow{display:grid;grid-template-columns:72px minmax(0,1fr);border-top:1px solid #2c2a44}.trow:first-child{border-top:0}
+.tlab{display:grid;place-items:center;font:800 26px Cinzel,serif;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.tlab>span{display:block;text-align:center;line-height:1}.tlab small{margin-top:3px;display:block;font:700 10px "Alegreya Sans",sans-serif;letter-spacing:0;text-align:center;opacity:.85}
+.tspecs{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.spec{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 9px;border-radius:4px;background:#151832;border:1px solid var(--q);font-size:15px;white-space:nowrap;color:var(--ink)}
+.spec .ico{color:var(--c);width:18px;height:18px}
+.tnote{color:var(--mute);font-size:14px;margin-top:10px}
+.side{display:flex;flex-direction:column;gap:16px}
+.box{padding:16px 18px}.box h3{font-size:19px;color:var(--y);margin-bottom:8px}.box p{margin:0;font-size:15px;color:var(--mute)}
+.warn h3{color:var(--leg)}
+.tun{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tun li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.4}
+.tun i{font-style:normal;font-weight:700}.up{color:var(--up)}.down{color:var(--down)}.mix{color:var(--y)}
+.qleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:var(--mute)}.qleg span{display:inline-flex;align-items:center;gap:6px}.qleg i{width:12px;height:12px;border-radius:2px;background:var(--q);display:inline-block}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tier"><div class="wrap">
+  <h2 data-t="tierH">Aktuális tier listek</h2><svg class="orn"><use href="#orn"/></svg>
+  <p class="lead" data-t="tierLead">Öt rangsor egy helyen. A szinteket a WoW tárgyminőség-színei jelölik: legendás, epikus, ritka, nem mindennapi. Az alacsonyabb besorolás nem jelenti, hogy egy spec játszhatatlan.</p>
+  <div class="tabs" role="group" aria-label="Tier list">
+    <button class="btn" data-tier="dps" aria-pressed="true">DPS</button>
+    <button class="btn" data-tier="tank" aria-pressed="false">Tank</button>
+    <button class="btn" data-tier="heal" aria-pressed="false">Healer</button>
+    <button class="btn" data-tier="pvp" aria-pressed="false">PvP</button>
+    <button class="btn" data-tier="lvl" aria-pressed="false" data-t="tabLvl">Szintezés</button>
+  </div>
+  <div class="tgrid">
+    <div><div class="board tip" id="board"></div><p class="tnote" id="tnote"></p><div class="qleg" id="qleg"></div></div>
+    <div class="side">
+      <div class="box frame warn"><h3 data-t="warnH">Még előrejelzés</h3><p data-t="warn">A raidek csak december 9-én nyílnak, így a PvE-rangsor a raidek után biztosan változik.</p></div>
+      <div class="box frame"><h3 data-t="tunH">Friss hangolás: dec. 4. és 7.</h3><ul class="tun" id="tun"></ul><p style="margin-top:10px;font-size:13px" data-t="tunNote">A tier listekben ez a hangolás még nem látszik.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#builds{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0))}
+.pors{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.por{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;line-height:1.15;overflow-wrap:anywhere;hyphens:auto;background:none;border:0;cursor:pointer;color:var(--mute);font-size:13px;padding:4px;min-height:44px;border-radius:8px}
+.por .ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#2a2440,#0c0a14);border:3px solid #5a4a2a;box-shadow:0 0 0 2px #000,inset 0 0 10px #000;color:var(--c);transition:transform .15s,border-color .15s}
+.por .ring .ico{width:28px;height:28px}
+.por:hover .ring{transform:translateY(-2px);border-color:var(--trim)}
+.por[aria-pressed=true]{color:var(--c);font-weight:700}.por[aria-pressed=true] .ring{border-color:var(--y);box-shadow:0 0 0 2px #000,0 0 16px var(--c),inset 0 0 10px #000}
+@media(max-width:760px){.pors{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.bhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.bhead h3{font-size:30px;color:var(--c);text-shadow:0 2px 0 #000}.bhead span{color:var(--mute)}
+.bftabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.bgrid{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:18px}
+.parch{--ink2:#3b2810;color:var(--ink2);background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(120,70,20,.25),transparent 55%),linear-gradient(180deg,#efe0b9,#e0c895);border:2px solid #7a5a2a;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 40px rgba(120,80,30,.35),0 10px 24px rgba(0,0,0,.55);padding:18px 18px 16px;font-family:Alegreya,Georgia,serif;font-size:16px}
+.parch h4{font:800 20px Cinzel,serif;color:#5a1a08;margin-bottom:4px}
+.ptag{display:inline-block;font:700 12px "Alegreya Sans",sans-serif;padding:2px 8px;border-radius:3px;color:#fff;margin-right:6px;vertical-align:2px}
+.ptag.lvl{background:#2f6b2a}.ptag.dps{background:#8a2416}.ptag.tank{background:#3a4f86}.ptag.heal{background:#1f7a5a}.ptag.pvp{background:#6a2a86}
+.split{display:flex;height:22px;border-radius:3px;overflow:hidden;border:1px solid #6a4a1a;margin:12px 0 4px;background:#cdb27a}
+.split i{display:grid;place-items:center;font:700 12px "Alegreya Sans",sans-serif;color:#fff;text-shadow:0 1px 0 #000;font-style:normal;min-width:0;overflow:hidden;white-space:nowrap}
+.split i:nth-child(1){background:#7a3a1a}.split i:nth-child(2){background:#2a5a3a}.split i:nth-child(3){background:#2a3a6a}
+.trees{display:flex;justify-content:space-between;gap:6px;font-size:13px;color:#6a4a20;flex-wrap:wrap}
+.trees b{color:#3b2810}
+.pl{font:700 14px "Alegreya Sans",sans-serif;color:#5a1a08;margin:12px 0 4px}
+.talents{display:flex;flex-wrap:wrap;gap:6px}
+.talent{font:500 14px "Alegreya Sans",sans-serif;padding:3px 9px;border-radius:4px;background:#2a1d0c;color:#ffd77a;border:1px solid #c8a24a;white-space:nowrap}
+.parch ol{margin:0;padding-left:22px}.parch ol li{margin:2px 0}
+.stats{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font:500 14px "Alegreya Sans",sans-serif}
+.stats span{background:rgba(90,60,20,.14);border:1px solid rgba(90,60,20,.35);padding:1px 7px;border-radius:3px;white-space:nowrap}.stats em{color:#8a6a3a;font-style:normal}
+.bsrc{font:400 12px "Alegreya Sans",sans-serif;color:#7a5a30;margin-top:10px}
+.bnote{color:var(--mute);font-size:14px;margin-top:16px}
+</style>
+<section class="band" id="builds"><div class="wrap">
+  <h2 data-t="bH">Buildek – talentek, statok, rotáció</h2><svg class="orn"><use href="#orn"/></svg>
+  <p class="lead" data-t="bLead">Válassz kasztot. Minden spechez megtalálod a 60-as pontelosztást, a kulcstalenteket, a stat-prioritást és a rotáció első lépéseit, plusz egy szintezési és egy PvP-buildet.</p>
+  <div class="pors" id="pors" role="group" aria-label="Class"></div>
+  <div id="bbody"></div>
+  <p class="bnote" data-t="bNote">A raid- és dungeonbuildek, a statok és a rotációk forrása a Timesaver (1.60.1, december 5–6., a december 4-i hotfixek után), a szintezési és PvP-buildeké a RankedBoost (november 22.). A december 7-i hangolás egyikben sincs még benne. A Forever talentfái újak, ezért a talentek, képességek és statok nevei angolul szerepelnek, ahogy a játékban.</p>
+</div></section>
+
+<style>
+#classes{background:rgba(0,0,0,.2)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.ccard{padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #000,0 0 18px color-mix(in srgb,var(--c) 40%,transparent),0 14px 30px rgba(0,0,0,.5)}
+.chead{display:flex;gap:12px;align-items:center}
+.badge{width:48px;height:48px;border-radius:6px;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#2a2440,#0c0a14);border:2px solid #5a4a2a;box-shadow:0 0 0 1px #000;color:var(--c);flex:none}
+.badge .ico{width:26px;height:26px}
+.ccard h3{font-size:22px;color:var(--c)}.ccard .en{color:var(--mute);font-size:14px;display:block}
+.meta{display:flex;gap:6px;flex-wrap:wrap}.pill{font-size:13px;padding:1px 8px;border-radius:3px;border:1px solid #3a3c60;color:#c9c6e0;white-space:nowrap}
+.radar{width:100%;height:auto;display:block}
+.ccard p{margin:0;font-size:16px}.best{font-size:15px;color:var(--mute)}.best b{color:var(--y)}
+details{border-top:1px solid #2c2a44;padding-top:8px}
+summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--y);font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}summary::before{content:"▸";margin-right:8px;transition:transform .2s}details[open] summary::before{transform:rotate(90deg)}
+.specs{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px;font-size:15px}.specs span{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #2c2a44;padding:3px 0}.specs em{color:var(--mute);font-style:normal}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:15px}.pc h4{font:700 14px "Alegreya Sans",sans-serif;margin-bottom:4px}.pc ul{margin:0;padding-left:18px;color:#cfc8b8}
+@media(max-width:420px){.pc{grid-template-columns:1fr}}
+.disc{color:var(--mute);font-size:14px;margin-top:14px}
+</style>
+<section class="band" id="classes"><div class="wrap">
+  <h2 data-t="classH">Kasztok – miben erősek?</h2><svg class="orn"><use href="#orn"/></svg>
+  <p class="lead" data-t="classLead">Mind a kilenc kasztnál egy pókhálóábra mutatja, mennyire jó egyedül fejlődni, csapatban, dungeonban, raidben és PvP-ben, valamint mennyire kezdőbarát (1–5 skála). A részletekben a specek, az előnyök és a hátrányok is ott vannak.</p>
+  <div class="ctrl"><label for="sort" data-t="sortL">Rendezés:</label><select id="sort"></select></div>
+  <div class="cgrid" id="cgrid"></div>
+  <p class="disc" data-t="disc">A pontszámok, előnyök és hátrányok szerkesztői becslések a tier listek, a szintezési rangsor és a legutóbbi hangolások alapján, nem hivatalos adatok.</p>
+</div></section>
+
+<style>
+.cmp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.cmpfig{padding:12px}
+.ctable{width:100%;border-collapse:collapse;font-size:16px}
+.ctable th,.ctable td{padding:10px 8px;border-bottom:1px solid #2c2a44;text-align:left}
+.ctable td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;width:3.5em}
+.ctable th{font:800 16px Cinzel,serif}
+.win{color:var(--unc)}
+.sel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.vs{font:800 20px Cinzel,serif;color:var(--y);text-shadow:0 1px 0 #000}
+@media(max-width:760px){.cmp{grid-template-columns:1fr}}
+</style>
+<section class="band" id="compare"><div class="wrap">
+  <h2 data-t="cmpH">Két kaszt összehasonlítása</h2><svg class="orn"><use href="#orn"/></svg>
+  <p class="lead" data-t="cmpLead">Válassz két kasztot: az ábrák egymásra kerülnek, a táblázatban pedig zölddel kiemelve látod, melyik miben jobb – mint a tárgyösszehasonlításnál.</p>
+  <div class="sel"><select id="ca" aria-label="A"></select><span class="vs">vs</span><select id="cb" aria-label="B"></select></div>
+  <div class="cmp"><div class="cmpfig tip" id="cmpfig"></div><div class="scroll tip" style="padding:6px 10px"><table class="ctable" id="ctable"></table></div></div>
+</div></section>
+
+<style>
+#finder{background:rgba(0,0,0,.2)}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.q{margin-bottom:18px}.q h3{font:700 18px "Alegreya Sans",sans-serif;margin-bottom:8px;color:var(--y)}
+.res{padding:18px;position:sticky;top:80px}
+.res h3{color:var(--y);font-size:22px;margin-bottom:12px}
+.rrow{display:grid;grid-template-columns:30px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:8px 0}
+.rrow .ico{color:var(--c);width:26px;height:26px}
+.xp{height:12px;border-radius:2px;background:#0a0814;border:1px solid #000;box-shadow:0 0 0 1px #5a4a2a;overflow:hidden;margin-top:5px;position:relative}
+.xp::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(0,0,0,.6) calc(10% - 1px) 10%)}
+.xp i{display:block;height:100%;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 50%,color-mix(in srgb,var(--c) 70%,#000));transition:width .4s}
+.rrow b{display:block}.rrow .pct{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.rrow.top b{color:var(--c);font-size:19px}
+.why{font-size:15px;color:var(--mute);margin:10px 0 0}
+@media(max-width:760px){.quiz{grid-template-columns:1fr}.res{position:static}}
+</style>
+<section class="band" id="finder"><div class="wrap">
+  <h2 data-t="finH">Melyik kaszt illik hozzád?</h2><svg class="orn"><use href="#orn"/></svg>
+  <p class="lead" data-t="finLead">Válaszolj négy kérdésre, és jobb oldalt rögtön látod, melyik kaszt passzol hozzád a legjobban. Bármikor átkattinthatod a válaszokat.</p>
+  <div class="quiz"><div id="qs"></div><div class="res frame" id="res"></div></div>
+</div></section>
+
+<style>
+.legend{color:var(--mute);font-size:14px;margin:0 0 14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px}
+.rcard{padding:16px;display:flex;flex-direction:column;gap:10px}
+.rhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rcard h3{font-size:22px;color:#fff}
+.fac{font-size:13px;padding:2px 10px;border-radius:3px;font-weight:700;white-space:nowrap;border:1px solid #000}.fac.A{background:linear-gradient(#2b5bc0,#163a86);color:#fff}.fac.H{background:linear-gradient(#b8281e,#7a120c);color:#fff}
+.rcard p{margin:0}
+.racials{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.racials li{color:#cfc8b8}.racials b{color:var(--unc);font-weight:500}.racials .pas{font-size:12px;color:#8c88a8;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:3px 8px;border-radius:3px;border:1px solid var(--c);color:var(--c);white-space:nowrap;background:#0d0f22}
+.chip .ico{width:14px;height:14px}
+.chip.new{background:color-mix(in srgb,var(--c) 22%,#0d0f22);font-weight:700}.chip.new::after{content:"★"}
+.chip.off{border-color:#2c2a44;color:#4e4a68;text-decoration:line-through}
+.empty{color:var(--mute);padding:20px 0}
+</style>
+<section class="band" id="races"><div class="wrap">
+  <h2 data-t="raceH">Fajok és választható kasztjaik</h2><svg class="orn"><use href="#orn"/></svg>
+  <p class="lead" data-t="raceLead">Minden faj rövid leírása, az összes faji képessége (a Foreverben ezek teljesen megújultak), és hogy mely kasztokat választhatod hozzá.</p>
+  <p class="legend" data-t="legend">★ = a WoW: Foreverben új faj–kaszt párosítás (az eredeti Classicban nem létezett). Az áthúzott kaszt az adott fajjal nem választható.</p>
+  <div class="ctrl"><div class="tabs" role="group" aria-label="Faction" id="facTabs"></div><select id="clsF" aria-label="Class"></select><input type="search" id="q" aria-label="Search"></div>
+  <div class="rgrid" id="rgrid"></div>
+</div></section>
+
+<style>
+#matrix{background:rgba(0,0,0,.2)}
+.mtx{border-collapse:collapse;width:100%;min-width:660px;font-size:15px}
+.mtx th,.mtx td{padding:9px 6px;text-align:center;border-bottom:1px solid #2c2a44}
+.mtx thead th{color:var(--c);font-weight:700;font-size:13px;vertical-align:bottom}
+.mtx thead th .ico{display:block;margin:0 auto 4px;width:22px;height:22px}
+.mtx tbody th{text-align:left;padding-left:14px;white-space:nowrap;font-weight:500}
+.mtx tbody th small{display:block;font-size:12px;color:var(--mute)}
+.mtx td.y{color:var(--ink);font-weight:700}.mtx td.n{color:#3c3a58}.mtx td.s{color:var(--y);font-weight:700}
+.mtx tfoot td{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.mtx tbody tr:hover{background:rgba(255,209,0,.05)}
+</style>
+<section class="band" id="matrix"><div class="wrap">
+  <h2 data-t="mtxH">Faj–kaszt táblázat</h2><svg class="orn"><use href="#orn"/></svg>
+  <p class="lead" data-t="mtxLead">Az összes párosítás egyben. ✓ = választható, ★ = a Foreverben új, · = nem választható. Az utolsó sor mutatja, hány faj választhatja az adott kasztot.</p>
+  <div class="scroll tip"><table class="mtx" id="mtx"></table></div>
+</div></section>
+
+<style>
+.dctrl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.dlist{padding:12px 16px}
+.axis,.drow{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr) 62px;gap:12px;align-items:center}
+.axis{font-size:12px;color:var(--mute);padding-bottom:6px;border-bottom:1px solid #2c2a44}
+.axis .tk{position:relative;height:16px}.axis .tk span{position:absolute;transform:translateX(-50%)}
+.drow{padding:6px 0;border-bottom:1px solid #1c1a30;font-size:15px}.drow:last-child{border-bottom:0}
+.dname b{font-weight:500}.dname small{display:block;color:var(--mute);font-size:13px}
+.track{position:relative;height:14px;background:#08060e;border:1px solid #000;box-shadow:0 0 0 1px #3a3020;border-radius:2px}
+.track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,255,255,.07) calc(10% - 1px) 10%)}
+.track i{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#c48af0,#8a3ad0 50%,#4a1a7a);box-shadow:0 0 8px rgba(176,72,248,.5)}
+.drow.nw .track i{background:linear-gradient(180deg,#fff0a0,#ffd100 50%,#b08000);box-shadow:0 0 8px rgba(255,209,0,.5)}
+.drow.nw .dname b{color:var(--y)}.drow.nw .dname b::after{content:" ★"}
+.lv{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap;font-size:14px}
+.side3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:22px}
+.raid{padding:18px;overflow:hidden}
+.raid .sz{font:800 44px Cinzel,serif;color:var(--epic);line-height:1;text-shadow:0 2px 0 #000}.raid .sz small{font-size:15px;color:var(--mute);font-family:"Alegreya Sans",sans-serif;margin-left:6px;text-shadow:none}
+.raid h3{font-size:20px;margin:8px 0 4px;color:#fff}.raid p{margin:0;color:var(--mute);font-size:15px}
+.raid .nwb{position:absolute;top:14px;right:14px;font-size:12px;font-weight:700;color:#1b1030;background:var(--y);padding:2px 8px;border-radius:3px}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:22px}
+.sys div{padding:14px 16px}.sys h4{font-size:17px;color:var(--y);margin-bottom:4px}.sys p{margin:0;font-size:15px;color:var(--mute)}
+h3.subh{font-size:24px;color:var(--y);margin-top:34px;text-shadow:0 2px 0 #000}
+@media(max-width:600px){.axis,.drow{grid-template-columns:minmax(0,1fr) 56px}.axis .tk,.track{grid-column:1/-1;grid-row:2}.axis>span:first-child{display:none}}
+</style>
+<section class="band" id="dungeons"><div class="wrap">
+  <h2 data-t="dunH">Dungeonok, raidek és rendszerek</h2><svg class="orn"><use href="#orn"/></svg>
+  <p class="lead" data-t="dunLead">Mind a 35 dungeon szintsáv szerint, XP-csíkokon: így látod, mikor hova érdemes menni szintezés közben. Az arany csíkok a Foreverben új dungeonok.</p>
+  <div class="dctrl" role="group" aria-label="Filter"><button class="btn" data-df="all" aria-pressed="true" data-t="dAll">Mind</button><button class="btn" data-df="new" aria-pressed="false" data-t="dNew">Csak az újak</button><button class="btn" data-df="low" aria-pressed="false">10–39</button><button class="btn" data-df="high" aria-pressed="false">40–60</button></div>
+  <div class="dlist tip" id="dlist"></div>
+  <h3 class="subh" data-t="raidH">Raidek – nyitás: december 9.</h3>
+  <div class="side3" id="raids"></div>
+  <h3 class="subh" data-t="sysH">Fontos rendszerek</h3>
+  <div class="sys" id="sys"></div>
+</div></section>
+
+<style>
+footer{background:linear-gradient(180deg,#15110e,#080608);color:var(--mute);font-size:15px;border-top:3px solid var(--trim2);box-shadow:0 -1px 0 var(--trim)}
+footer a{color:var(--y)}footer ul{padding-left:18px;columns:2 320px;column-gap:32px}footer li{margin-bottom:6px;break-inside:avoid}
+</style>
+<footer class="band" id="sources"><div class="wrap">
+  <h2 style="font-size:28px" data-t="srcH">Források</h2><svg class="orn"><use href="#orn"/></svg>
+  <ul>
+    <li><a href="https://timesaver.gg/guides/wow-forever">Timesaver – Spec guide-ok: buildek, statok, rotációk (1.60.1, dec. 5–6.)</a></li>
+    <li><a href="https://rankedboost.com/world-of-warcraft/forever/build/">RankedBoost – Szintezési és PvP-buildek (nov. 22.)</a></li>
+    <li><a href="https://gamingcy.com/blog/wow-forever-class-tier-list">Gamingcy – DPS/tank/healer tier list (4 lista átlaga, dec. 4.)</a></li>
+    <li><a href="https://conquestcapped.com/guides/wow-forever/wow-forever-tier-list/">Conquest Capped – PvP tier list (dec. 4.)</a></li>
+    <li><a href="https://axeetech.com/wow-forever-tier-list/">AxeeTech – Szintezési tier list (nov. 14.)</a></li>
+    <li><a href="https://warcrafttavern.com/forever/news/hunter-nerfs-rogue-buffs-wow-forever-class-tuning-for-december-4-7">Warcraft Tavern – Kaszthangolás, dec. 4. és 7.</a></li>
+    <li><a href="https://www.icy-veins.com/wow-forever/news/all-new-race-and-class-combos-and-racial-abilities-in-wow-forever-official/">Icy Veins – Új párosítások és faji képességek</a></li>
+    <li><a href="https://allthings.how/wow-forever-race-class-combinations/">AllThings.How – Faj/kaszt táblázatok</a></li>
+    <li><a href="https://warcraft.wiki.gg/wiki/WoW_Forever">Warcraft Wiki – Dungeonok, raidek, rendszerek</a></li>
+    <li><a href="https://worldofwarcraft.blizzard.com/en-us/news/24315820/">Blizzard – World of Warcraft: Forever Now Live</a></li>
+  </ul>
+  <p data-t="foot">Rajongói oldal, nem kapcsolódik a Blizzard Entertainmenthez. A specek, talentek, képességek és helyszínek nevei angolul szerepelnek, mert a játéknak nincs magyar fordítása.</p>
+</div></footer>
+
+<script>
+{
+const T={
+hu:{title:"Azeroth Kalauz",subtitle:"World of Warcraft: Forever",intro:"A klasszikus Azeroth új élete. Tier listek, buildek minden spechez, kasztválasztó, minden faj a faji képességeivel, és a teljes dungeon- és raidkalauz.",fLevel:"maximális szint · 51 talentpont",fRace:"kaszt · spec",fDung:"dungeon, ebből 9 új",fRaid:"fős raidek",fCd:"a raidek nyitásáig (dec. 9., 24:00 magyar idő)",nTier:"Tier list",nBuilds:"Buildek",nClasses:"Kasztok",nCompare:"Összehasonlítás",nFinder:"Kasztválasztó",nRaces:"Fajok",nMatrix:"Táblázat",nDung:"Dungeonok",nSrc:"Források",
+tierH:"Aktuális tier listek",tierLead:"Öt rangsor egy helyen. A szinteket a WoW tárgyminőség-színei jelölik: legendás, epikus, ritka, nem mindennapi. Az alacsonyabb besorolás nem jelenti, hogy egy spec játszhatatlan.",tabLvl:"Szintezés",warnH:"Még előrejelzés",warn:"A raidek csak december 9-én nyílnak, így a PvE-rangsor a raidek után biztosan változik.",tunH:"Friss hangolás: dec. 4. és 7.",tunNote:"A tier listekben ez a hangolás még nem látszik.",
+bH:"Buildek – talentek, statok, rotáció",bLead:"Válassz kasztot. Minden spechez megtalálod a 60-as pontelosztást, a kulcstalenteket, a stat-prioritást és a rotáció első lépéseit, plusz egy szintezési és egy PvP-buildet.",bNote:"A raid- és dungeonbuildek, a statok és a rotációk forrása a Timesaver (1.60.1, december 5–6., a december 4-i hotfixek után), a szintezési és PvP-buildeké a RankedBoost (november 22.). A december 7-i hangolás egyikben sincs még benne. A Forever talentfái újak, ezért a talentek, képességek és statok nevei angolul szerepelnek, ahogy a játékban.",
+classH:"Kasztok – miben erősek?",classLead:"Mind a kilenc kasztnál egy pókhálóábra mutatja, mennyire jó egyedül fejlődni, csapatban, dungeonban, raidben és PvP-ben, valamint mennyire kezdőbarát (1–5 skála). A részletekben a specek, az előnyök és a hátrányok is ott vannak.",sortL:"Rendezés:",disc:"A pontszámok, előnyök és hátrányok szerkesztői becslések a tier listek, a szintezési rangsor és a legutóbbi hangolások alapján, nem hivatalos adatok.",
+cmpH:"Két kaszt összehasonlítása",cmpLead:"Válassz két kasztot: az ábrák egymásra kerülnek, a táblázatban pedig zölddel kiemelve látod, melyik miben jobb – mint a tárgyösszehasonlításnál.",
+finH:"Melyik kaszt illik hozzád?",finLead:"Válaszolj négy kérdésre, és jobb oldalt rögtön látod, melyik kaszt passzol hozzád a legjobban. Bármikor átkattinthatod a válaszokat.",
+raceH:"Fajok és választható kasztjaik",raceLead:"Minden faj rövid leírása, az összes faji képessége (a Foreverben ezek teljesen megújultak), és hogy mely kasztokat választhatod hozzá.",legend:"★ = a WoW: Foreverben új faj–kaszt párosítás (az eredeti Classicban nem létezett). Az áthúzott kaszt az adott fajjal nem választható.",
+mtxH:"Faj–kaszt táblázat",mtxLead:"Az összes párosítás egyben. ✓ = választható, ★ = a Foreverben új, · = nem választható. Az utolsó sor mutatja, hány faj választhatja az adott kasztot.",
+dunH:"Dungeonok, raidek és rendszerek",dunLead:"Mind a 35 dungeon szintsáv szerint, XP-csíkokon: így látod, mikor hova érdemes menni szintezés közben. Az arany csíkok a Foreverben új dungeonok.",dAll:"Mind",dNew:"Csak az újak",raidH:"Raidek – nyitás: december 9.",sysH:"Fontos rendszerek",srcH:"Források",foot:"Rajongói oldal, nem kapcsolódik a Blizzard Entertainmenthez. A specek, talentek, képességek és helyszínek nevei angolul szerepelnek, mert a játéknak nincs magyar fordítása.",
+axes:["Solo fejlődés","Csoport","Dungeon","Raid","PvP","Kezdőbarát"],sortAlpha:"Név szerint",best:"Legerősebb spec:",details:"Specek, előnyök, hátrányok",pros:"Előnyök",cons:"Hátrányok",armor:"Páncél",res:"Erőforrás",all:"Mind",A:"Szövetség",H:"Horda",anyCls:"Bármely kaszt",search:"Faj keresése…",none:"Nincs ilyen faj ezzel a szűréssel.",passive:"passzív",total:"Fajok száma",lvl:"szint",days:"nap",hours:"óra",mins:"perc",open:"A raidek megnyíltak!",
+q:{"S+":"Artifact","S":"Legendás","A":"Epikus","B":"Ritka","C":"Nem mindennapi","D":"Közönséges"},
+notes:{dps:"Négy közösségi tier list átlaga (S=5 … D=1), 1.60.1-es patch, frissítve 2026. december 4.",tank:"Négy közösségi tier list átlaga, 1.60.1-es patch, frissítve 2026. december 4.",heal:"Négy közösségi tier list átlaga, 1.60.1-es patch, frissítve 2026. december 4.",pvp:"Conquest Capped PvP-rangsor 60-as szintre, frissítve 2026. december 4.",lvl:"Szintezési rangsor 1–60-ig (solo sebesség és biztonság), frissítve 2026. november 14."},
+roles:{T:"Tank",H:"Healer",M:"Közelharci DPS",R:"Távolsági DPS"},whyTop:"Legjobb találat:",
+bt:{all:"Mind",lvl:"Szintezés",dps:"DPS",tank:"Tank",heal:"Healer",pvp:"PvP"},bTitle:{lvl:"Szintezés 1–60",dps:"Raid és dungeon (60)",tank:"Tankolás (60)",heal:"Gyógyítás (60)",pvp:"PvP (60)"},keyT:"Kulcstalentek",statT:"Stat-prioritás",rotT:"Rotáció (egy célpont)",pts:"pont",srcTs:"Forrás: Timesaver, 1.60.1, dec. 5–6.",srcRb:"Forrás: RankedBoost, nov. 22."},
+en:{title:"Azeroth Guide",subtitle:"World of Warcraft: Forever",intro:"The original Azeroth reborn. Tier lists, builds for every spec, a class finder, every race with its racials, and a full dungeon and raid guide.",fLevel:"level cap · 51 talent points",fRace:"classes · specs",fDung:"dungeons, 9 of them new",fRaid:"player raids",fCd:"until raids open (9 Dec, 23:00 UTC)",nTier:"Tier list",nBuilds:"Builds",nClasses:"Classes",nCompare:"Compare",nFinder:"Class finder",nRaces:"Races",nMatrix:"Table",nDung:"Dungeons",nSrc:"Sources",
+tierH:"Current tier lists",tierLead:"Five rankings in one place, coloured by WoW item quality: legendary, epic, rare, uncommon. A lower tier doesn't make a spec unplayable.",tabLvl:"Levelling",warnH:"Still a forecast",warn:"Raids only open on 9 December, so the PvE ranking is sure to shift once raiding starts.",tunH:"Latest tuning: 4 & 7 Dec",tunNote:"This tuning isn't reflected in the tier lists yet.",
+bH:"Builds – talents, stats, rotation",bLead:"Pick a class. Every spec has its level-60 point split, key talents, stat priority and opening rotation steps, plus one levelling and one PvP build per class.",bNote:"Raid and dungeon builds, stats and rotations come from Timesaver (1.60.1, 5–6 December, after the 4 December hotfixes); levelling and PvP builds from RankedBoost (22 November). Neither includes the 7 December tuning yet.",
+classH:"Classes – what are they good at?",classLead:"Each of the nine classes gets a radar chart for solo levelling, group play, dungeons, raids, PvP and beginner friendliness (1–5 scale). Open the details for specs, pros and cons.",sortL:"Sort by:",disc:"Scores, pros and cons are editorial estimates based on the tier lists, the levelling ranking and the latest tuning – not official data.",
+cmpH:"Compare two classes",cmpLead:"Pick two classes: their charts are laid over each other, and the table highlights in green which is better at what – like comparing items.",
+finH:"Which class suits you?",finLead:"Answer four questions and the best matches appear on the right straight away. Change your answers any time.",
+raceH:"Races and their classes",raceLead:"A short description of every race, all of its racials (completely reworked in Forever), and the classes it can pick.",legend:"★ = race–class pairing that is new in WoW: Forever (it didn't exist in original Classic). Struck-through classes aren't available to that race.",
+mtxH:"Race–class table",mtxLead:"Every pairing at a glance. ✓ = available, ★ = new in Forever, · = not available. The last row counts how many races can play each class.",
+dunH:"Dungeons, raids and systems",dunLead:"All 35 dungeons by level band on XP bars, so you can see where to go while levelling. Gold bars are dungeons new in Forever.",dAll:"All",dNew:"New only",raidH:"Raids – opening 9 December",sysH:"Key systems",srcH:"Sources",foot:"Fan site, not affiliated with Blizzard Entertainment.",
+axes:["Solo levelling","Group play","Dungeon","Raid","PvP","Beginner-friendly"],sortAlpha:"By name",best:"Strongest spec:",details:"Specs, pros and cons",pros:"Pros",cons:"Cons",armor:"Armour",res:"Resource",all:"All",A:"Alliance",H:"Horde",anyCls:"Any class",search:"Search races…",none:"No race matches this filter.",passive:"passive",total:"Races",lvl:"level",days:"days",hours:"h",mins:"min",open:"Raids are open!",
+q:{"S+":"Artifact","S":"Legendary","A":"Epic","B":"Rare","C":"Uncommon","D":"Common"},
+notes:{dps:"Average of four community tier lists (S=5 … D=1), patch 1.60.1, updated 4 December 2026.",tank:"Average of four community tier lists, patch 1.60.1, updated 4 December 2026.",heal:"Average of four community tier lists, patch 1.60.1, updated 4 December 2026.",pvp:"Conquest Capped level-60 PvP ranking, updated 4 December 2026.",lvl:"Levelling ranking for 1–60 (solo speed and safety), updated 14 November 2026."},
+roles:{T:"Tank",H:"Healer",M:"Melee DPS",R:"Ranged DPS"},whyTop:"Best match:",
+bt:{all:"All",lvl:"Levelling",dps:"DPS",tank:"Tank",heal:"Healer",pvp:"PvP"},bTitle:{lvl:"Levelling 1–60",dps:"Raid & dungeon (60)",tank:"Tanking (60)",heal:"Healing (60)",pvp:"PvP (60)"},keyT:"Key talents",statT:"Stat priority",rotT:"Rotation (single target)",pts:"pts",srcTs:"Source: Timesaver, 1.60.1, 5–6 Dec",srcRb:"Source: RankedBoost, 22 Nov"}};
+
+const C={
+WA:{hu:"Harcos",en:"Warrior",c:"#c69b6d",r:"TM",s:[2,5,5,5,2,2],b:"Fury / Protection",arm:["Lemez","Plate"],res:["Düh (Rage)","Rage"],sp:[["Arms","M"],["Fury","M"],["Protection","T"]],
+ d:{hu:"A legerősebb tank és a legerősebb DPS spec is az övé, de egyedül lassan és nehezen szintez.",en:"Owns the top tank and the top DPS spec, but levels slowly and painfully on its own."},
+ p:{hu:["Fury az egyetlen S-tier DPS","Protection a legjobb tank","Csoportban mindig keresett"],en:["Fury is the only S-tier DPS","Protection is the best tank","Always wanted in groups"]},
+ n:{hu:["A leglassabb szintező (C)","Nincs önheal, felszerelésfüggő","PvP-ben a lista alján"],en:["Slowest leveller (C)","No self-healing, gear-dependent","Bottom of the PvP list"]}},
+PA:{hu:"Paladin",en:"Paladin",c:"#f48cba",r:"THM",s:[5,5,4,4,3,4],b:"Protection",arm:["Lemez","Plate"],res:["Mana","Mana"],sp:[["Holy","H"],["Protection","T"],["Retribution","M"]],
+ d:{hu:"Mindhárom szerepben bevethető lemezpáncélos lovag, és az Undeaddel most már a Hordán is játszható.",en:"Plate knight that can fill all three roles; through the Undead it's now playable on the Horde too."},
+ p:{hu:["Nagyon tartós szintezés önheallel (S)","Tank, healer és DPS egyben","A Holy friss gyógyítás-buffot kapott"],en:["Very durable levelling with self-heals (S)","Tank, healer and DPS in one","Holy just got healing buffs"]},
+ n:{hu:["A Retribution sebzése csak közepes","PvP-ben főleg B-tier"],en:["Retribution damage is only middling","Mostly B-tier in PvP"]}},
+HU:{hu:"Vadász",en:"Hunter",c:"#aad372",r:"R",s:[5,3,3,4,4,5],b:"Marksmanship / Survival",arm:["Lánc","Mail"],res:["Mana","Mana"],sp:[["Beast Mastery","R"],["Marksmanship","R"],["Survival","R"]],
+ d:{hu:"A legjobb kezdő- és szintezőkaszt: a háziállat tankol, te biztonságos távolságból lősz.",en:"The best class for beginners and levelling: your pet tanks while you shoot from safety."},
+ p:{hu:["A legbiztonságosabb solo szintezés (S+)","Mindhárom spec A-tier DPS","Marksmanship S-tier PvP-ben"],en:["Safest solo levelling (S+)","All three specs are A-tier DPS","Marksmanship is S-tier in PvP"]},
+ n:{hu:["Dec. 4–7.: mindhárom specet nerfelték","Csoportban kevés extra hasznosság"],en:["4–7 Dec: all three specs nerfed","Little extra utility for groups"]}},
+RO:{hu:"Zsivány",en:"Rogue",c:"#fff468",r:"M",s:[3,3,3,3,5,3],b:"Combat",arm:["Bőr","Leather"],res:["Energia","Energy"],sp:[["Assassination","M"],["Combat","M"],["Subtlety","M"]],
+ d:{hu:"Lopakodó gyilkos: PvP-ben félelmetes, PvE-ben most középmezőny, de épp a legnagyobb buffcsomagot kapta.",en:"Stealthy killer: fearsome in PvP, mid-pack in PvE, but it just got the biggest buff package."},
+ p:{hu:["Subtlety S-tier PvP-ben","Dec. 4–7.: minden specet buffoltak"],en:["Subtlety is S-tier in PvP","4–7 Dec: every spec buffed"]},
+ n:{hu:["Törékeny szintezés (B)","PvE-ben B–C tier","Csak DPS szerep"],en:["Fragile while levelling (B)","B–C tier in PvE","DPS role only"]}},
+PR:{hu:"Pap",en:"Priest",c:"#e8e8e8",r:"HR",s:[2,5,4,5,5,3],b:"Holy",arm:["Szövet","Cloth"],res:["Mana","Mana"],sp:[["Discipline","H"],["Holy","H"],["Shadow","R"]],
+ d:{hu:"A Holy Priest a játék legjobb gyógyítója, a Shadow PvP-ben csúcs – a szintezés viszont lassú.",en:"Holy Priest is the game's best healer and Shadow tops PvP – but levelling is slow."},
+ p:{hu:["Holy az egyetlen S-tier healer","Shadow S-tier PvP-ben","Raidben mindig kell"],en:["Holy is the only S-tier healer","Shadow is S-tier in PvP","Always needed in raids"]},
+ n:{hu:["Az egyik leglassabb szintező","Shadow PvE-ben csak B"],en:["One of the slowest levellers","Shadow is only B in PvE"]}},
+SH:{hu:"Sámán",en:"Shaman",c:"#2f8cf0",r:"HMR",s:[3,5,4,4,3,3],b:"Enhancement / Restoration",arm:["Lánc","Mail"],res:["Mana","Mana"],sp:[["Elemental","R"],["Enhancement","M"],["Restoration","H"]],
+ d:{hu:"Totemes hibrid gyógyítással és közelharccal, és a törpéknek köszönhetően most már a Szövetség is választhatja.",en:"Totem-wielding hybrid of healing and melee; through Dwarves the Alliance can now pick it too."},
+ p:{hu:["Enhancement A DPS, Restoration A healer","Dec. 4–7.: Elemental és Enhancement buff","Most mindkét frakció játszhatja"],en:["Enhancement A DPS, Restoration A healer","4–7 Dec: Elemental and Enhancement buffed","Now playable by both factions"]},
+ n:{hu:["Magas korai manaköltség (szintezés B)","PvP-ben minden spec B"],en:["High early mana costs (levelling B)","Every spec is B in PvP"]}},
+MA:{hu:"Mágus",en:"Mage",c:"#3fc7eb",r:"R",s:[5,4,4,4,5,3],b:"Arcane",arm:["Szövet","Cloth"],res:["Mana","Mana"],sp:[["Arcane","R"],["Fire","R"],["Frost","R"]],
+ d:{hu:"A leggyorsabb szintező területi sebzéssel, ingyen étellel és itallal; az Arcane Blast + Missile Barrage körül épül.",en:"The fastest leveller with AoE pulls and free food and water; built around Arcane Blast and Missile Barrage."},
+ p:{hu:["Leggyorsabb szintezés (S+)","Arcane és Frost S-tier PvP-ben","Arcane A-tier DPS"],en:["Fastest levelling (S+)","Arcane and Frost are S-tier in PvP","Arcane is A-tier DPS"]},
+ n:{hu:["Törékeny, szövetpáncél","Frost PvE-ben csak B"],en:["Squishy cloth wearer","Frost is only B in PvE"]}},
+WL:{hu:"Boszorkánymester",en:"Warlock",c:"#8788ee",r:"R",s:[4,3,3,4,4,4],b:"Affliction",arm:["Szövet","Cloth"],res:["Mana","Mana"],sp:[["Affliction","R"],["Demonology","R"],["Destruction","R"]],
+ d:{hu:"Démonidéző DoT-mester: mindhárom spec erős, és a démon segítségével egyedül is stabilan halad.",en:"Demon-summoning DoT master: all three specs are solid, and the demon helps it level steadily solo."},
+ p:{hu:["Mindhárom spec A-tier DPS","Megbocsátó kezdőknek (szintezés A)"],en:["All three specs are A-tier DPS","Forgiving for beginners (levelling A)"]},
+ n:{hu:["A Voidwalker gyengébben tankol, mint régen","Destruction PvP-ben C"],en:["Voidwalker tanks worse than it used to","Destruction is C in PvP"]}},
+DR:{hu:"Druida",en:"Druid",c:"#ff7c0a",r:"THMR",s:[3,5,4,3,4,2],b:"Feral (Bear) / Restoration",arm:["Bőr","Leather"],res:["Mana / Düh / Energia","Mana / Rage / Energy"],sp:[["Balance","R"],["Feral (Cat)","M"],["Feral (Bear)","T"],["Restoration","H"]],
+ d:{hu:"Alakváltó, mind a négy szerepet tudja; jó tank és gyógyító, csak a Balance marad le.",en:"Shapeshifter covering all four roles; a good tank and healer, only Balance lags behind."},
+ p:{hu:["Mind a négy szerep egy karakterrel","Restoration S-tier PvP-ben","Bear A-tier tank, friss buffokkal"],en:["All four roles on one character","Restoration is S-tier in PvP","Bear is an A-tier tank, freshly buffed"]},
+ n:{hu:["Sok formát kell kezelni","Balance PvE-ben csak B","Szintezés közepes (B)"],en:["Lots of forms to juggle","Balance is only B in PvE","Average levelling (B)"]}}};
+const ORDER=["WA","PA","HU","RO","PR","SH","MA","WL","DR"];
+
+/* Builds: [type, spec, split, key talents, stats, rotation {hu,en}, source] */
+const B={
+WA:{t:["Arms","Fury","Protection"],b:[
+ ["lvl","Arms",[31,20,0],["Mortal Strike","Blood Craze","Improved Slam","Sweeping Strikes"],0,{hu:["Az első 35–40 szinten a Protection a legbiztonságosabb solo, utána jöhet ez az Arms-build."],en:["Protection is the safest solo spec for the first 35–40 levels; switch to this Arms build after."]},"rb"],
+ ["dps","Fury",[17,34,0],["Bloodthirst","Gore Drinker","Improved Whirlwind","Flurry"],["Weapon Skill 305","Hit 9%","Crit","Strength","Agility","Stamina"],{hu:["Battle Shout mindig fent","Execute 20% élet alatt","Whirlwind","Bloodthirst","Overpower 40 Rage alatt","Heroic Strike 65 Rage felett"],en:["Keep Battle Shout up","Execute below 20%","Whirlwind","Bloodthirst","Overpower under 40 Rage","Heroic Strike above 65 Rage"]},"ts"],
+ ["dps","Arms",[32,17,2],["Mortal Strike","Reckless Swings","Impale","Improved Execute"],["Hit 8%","Expertise 6.5%","Crit","Strength","Agility","Haste"],{hu:["Rend a célponton","Mortal Strike cooldownon","Overpower, amikor felvillan","Slam (Giant/Dragonkin ellen előbb Spearing Strike)","Execute 20% alatt; Heroic Strike csak 40 Rage felett"],en:["Rend the target","Mortal Strike on cooldown","Overpower when it lights up","Slam (Spearing Strike first vs Giants/Dragonkin)","Execute below 20%; Heroic Strike only above 40 Rage"]},"ts"],
+ ["tank","Protection",[4,15,32],["Shield Slam","Bastion","Improved Tactical Mastery","Cruelty"],["Expertise 6.5%","Stamina","Hit 8%","Expertise 14%","Crit","Armor","Agility","Block Value"],{hu:["Shield Block","Revenge, amikor elérhető","Shield Slam cooldownon","Thunder Clap a lassításért","Sunder Armor a maradék Rage-dzsel"],en:["Shield Block","Revenge when available","Shield Slam on cooldown","Thunder Clap to keep the slow up","Sunder Armor with spare Rage"]},"ts"],
+ ["pvp","Arms",[34,17,0],["Mortal Strike","Furious Precision","Improved Hamstring","Bloodthrill"],0,0,"rb"]]},
+PA:{t:["Holy","Protection","Retribution"],b:[
+ ["lvl","Retribution",[14,5,32],["Holy Conduit","Divine Intellect","Unsealed Wrath","Champion of the Light"],0,0,"rb"],
+ ["dps","Retribution",[12,8,31],["Holy Conduit","Unyielding Faith","Unsealed Wrath","Champion of the Light"],["Hit 8%","Expertise 6.5%","Crit","Haste","Weapon Skill","Weapon DPS","Strength"],{hu:["Pull előtt Blessing of Might és Retribution Aura","Hosszú célponton Seal of the Crusader judge, aztán Seal of Command","Judgement és Holy Strike cooldownon, egymás után","Hammer of Wrath 20% alatt (44-es szinttől)","3 Unsealed Wrath stacknél egy ütésre Seal of Righteousness, majd vissza Commandra"],en:["Pre-pull Blessing of Might and Retribution Aura","On long fights judge Seal of the Crusader, then Seal of Command","Judgement and Holy Strike on cooldown, back to back","Hammer of Wrath below 20% (from level 44)","At 3 Unsealed Wrath stacks swap to Seal of Righteousness for one swing, then back"]},"ts"],
+ ["tank","Protection",[0,35,16],["Shieldsworn","Deflection","Iron Creed","Stoicism"],["Stamina","Spell Power","Hit 8%","Defense 440","Armor","Expertise 6.5%"],{hu:["Judgement Holy Strike-kal","Holy Shield, ha elfogytak a töltetei","Swift Judgement","Exorcism Undead és Demon ellen","Hammer of Wrath magányos célponton"],en:["Judgement with Holy Strike","Holy Shield when it has no charges left","Swift Judgement","Exorcism against Undead and Demons","Hammer of Wrath on a lone target"]},"ts"],
+ ["heal","Holy",[31,7,13],["Light's Vigil","Conviction","Holy Power","Toughness"],["Healing Power","Intellect","Crit","Spirit"],{hu:["Pull előtt Oath of Light a tankra, Seal of Wisdom magadra","Flash of Light az alap heal, amíg bírja","Holy Light Infusion of Light procra vagy Divine Favorrel","Holy Shock, ha a tank meghalna a Holy Light előtt; Lay on Hands végső mentsvár","Csoportheal: Light's Vigil egy sérültre, majd Holy Shock ugyanarra"],en:["Pre-pull Oath of Light on the tank, Seal of Wisdom on yourself","Flash of Light as the default heal","Holy Light on an Infusion of Light proc or with Divine Favor","Holy Shock if the tank would die first; Lay on Hands as last resort","Group heal: Light's Vigil on a hurt player, then Holy Shock on them"]},"ts"],
+ ["pvp","Holy",[24,27,0],["Holy Shock","Stoicism","Divine Precision","Infusion of Light"],0,0,"rb"]]},
+HU:{t:["Beast Mastery","Marksmanship","Survival"],b:[
+ ["lvl","Beast Mastery",[33,18,0],["Bestial Wrath","Trueshot Aura","Frenzy","Intimidation"],0,0,"rb"],
+ ["dps","Marksmanship",[7,39,5],["Sniper Shot","Rapid Killing","Focused Fire","Ranged Weapon Specialization"],["Hit 8%","Crit","Haste","Agility","Intellect"],{hu:["Hunter's Mark, előtte küldd be a petet","Serpent Sting fent tartva","Arcane Shot, amikor kész","Aimed Shot cooldownon (lehetőleg Rapid Killinggel), utána Sniper Shot","Közben Auto Shot; eliteken Rapid Fire"],en:["Hunter's Mark, sending the pet in first","Keep Serpent Sting up","Arcane Shot whenever ready","Aimed Shot on cooldown (ideally with Rapid Killing), then Sniper Shot","Auto Shot in between; Rapid Fire on elites"]},"ts"],
+ ["dps","Survival",[0,20,31],["Lacerating Strikes","Lightning Reflexes","Trueshot Aura","Mortal Shots"],["Weapon damage","Agility","Crit","Intellect","Strength"],{hu:["Hunter's Mark pull előtt, pet be","Serpent Sting","Mongoose Bite, amikor használható","Raptor Strike cooldownon","Lépj hátra és lőj"],en:["Hunter's Mark before the pull, pet in","Serpent Sting","Mongoose Bite whenever usable","Raptor Strike on cooldown","Step back and shoot"]},"ts"],
+ ["dps","Beast Mastery",[31,20,0],["Bestial Wrath","Frenzy","Intimidation","Trueshot Aura"],["Hit 8%","Crit","Haste","Agility","Intellect"],{hu:["Hunter's Mark és a pet egyszerre","Serpent Sting, miután a pet ütött","Aimed Shot, amíg a pet odaér, aztán cooldownon","Summon Hawk, ha kettőnél kevesebb sólyom van kint","Arcane Shot, ha már két sólyom kint van"],en:["Hunter's Mark and send the pet together","Serpent Sting once the pet has hit","Aimed Shot while the pet runs in, then on cooldown","Summon Hawk if fewer than two hawks are out","Arcane Shot when two hawks are out"]},"ts"],
+ ["pvp","Survival",[0,21,30],["Scatter Shot","Lightning Reflexes","Resourcefulness","Survivalist's Discipline"],0,0,"rb"]]},
+RO:{t:["Assassination","Combat","Subtlety"],b:[
+ ["lvl","Combat",[14,37,0],["Vigor","Adrenaline Rush","Flash of Steel","Dual Wield Specialization"],0,0,"rb"],
+ ["dps","Combat",[16,35,0],["Adrenaline Rush","Flash of Steel","Vigor","Composure"],["Hit 8%","Expertise 6.5%","Weapon Skill 308","Hit 17% (poisons)","Agility","Crit","Haste"],{hu:["Slice and Dice fent","Shank cooldownon, ha nem cappeled az Energyt","Sinister Strike 5 combo pointig","Eviscerate 5 combo pointnál","Expose Armor csak nagy életű célponton, SnD mellett"],en:["Slice and Dice up","Shank on cooldown unless it caps Energy","Sinister Strike to 5 combo points","Eviscerate at 5 combo points","Expose Armor only on high-health targets with SnD up"]},"ts"],
+ ["dps","Assassination",[31,19,1],["Mutilate","Seal Fate","Cold Blood","Opportunity"],["Hit 8%","Expertise 6.5%","Weapon Skill 308","Hit 17%","Agility","Crit","Haste"],{hu:["Slice and Dice, 1 combo pointtal frissítve","Shank cooldownon","Mutilate 3 combo point alatt","Eviscerate 3+ combo pointnál, amíg az SnD tart","Cold Blood egy 5 pontos Eviscerate előtt"],en:["Slice and Dice, refreshed with 1 combo point","Shank on cooldown","Mutilate below 3 combo points","Eviscerate at 3+ while SnD has time left","Cold Blood before a 5-point Eviscerate"]},"ts"],
+ ["dps","Subtlety",[12,8,31],["Death Mark","Boot Knife","Preparation","Ghostly Strike"],["Hit 8%","Expertise 6.5%","Weapon Skill 308","Hit 17%","Agility","Crit"],{hu:["Slice and Dice, aztán Rupture fent","Ghostly Strike, majd Garrote lejárat előtt","Shank cooldownon","Premeditation, ha van hely 2 combo pointnak","Hemorrhage debuff fent; a maradék pontokat Death Markra"],en:["Slice and Dice, then Rupture up","Ghostly Strike, then Garrote before it expires","Shank on cooldown","Premeditation when there's room for 2 combo points","Keep Hemorrhage's debuff up; spare points into Death Mark"]},"ts"],
+ ["pvp","Subtlety",[5,17,29],["Malice","Improved Kick","Heightened Senses","Preparation"],0,0,"rb"]]},
+PR:{t:["Discipline","Holy","Shadow"],b:[
+ ["lvl","Shadow",[17,0,34],["Shadowform","Mental Agility","Early Demise","Darkness"],0,0,"rb"],
+ ["heal","Holy",[17,34,0],["Prayer of Mending","Spiritual Healing","Inner Focus","Litany of Light"],["Healing Power","Intellect","Mp5","Spirit","Spell Crit"],{hu:["Renew a tankon, aztán Prayer of Mending, amikor kész","Greater Heal a fő heal (állandó sebzésre kisebb rankkal)","Prayer of Mending egy sérült csapattársra","Prayer of Healing, ha a csapat nagy része alacsony","Flash Heal csak vészhelyzetben"],en:["Renew on the tank, then Prayer of Mending when ready","Greater Heal as the main heal (lower rank for steady damage)","Prayer of Mending on a hurt party member","Prayer of Healing when most of the party is low","Flash Heal only in emergencies"]},"ts"],
+ ["heal","Discipline",[31,20,0],["Penance","Divine Aegis","Power Infusion","Holy Reach"],["Healing Power","Intellect","Spirit","Crit"],{hu:["Power Word: Shield a tankra pull előtt és vészhelyzetben","Renew megelőző healként","Penance cooldownon","Flash Heal csak vészhelyzetben","Greater Heal nagy egycélpontos sebzésre"],en:["Power Word: Shield on the tank pre-pull and in emergencies","Renew as a preemptive heal","Penance on cooldown","Flash Heal only in emergencies","Greater Heal for big single-target heals"]},"ts"],
+ ["dps","Shadow",[15,3,33],["Shadowform","Twilight Focus","Darkness","Meditation"],["Hit 17%","Spell Crit","Shadow Damage","Intellect","Spirit"],{hu:["Power Word: Shield magadra pull előtt","Mind Blast nyitásnak","Shadow Word: Pain, ha a célpont elég sokáig él","Devouring Plague","Mind Flay (kevés mananál wand); Shadow Word: Death a végén"],en:["Power Word: Shield yourself pre-pull","Mind Blast to open","Shadow Word: Pain if the target lives long enough","Devouring Plague","Mind Flay (wand when low on mana); Shadow Word: Death to finish"]},"ts"],
+ ["pvp","Discipline",[33,0,18],["Power Infusion","Improved Psychic Scream","Divine Aegis","Penance"],0,0,"rb"]]},
+SH:{t:["Elemental","Enhancement","Restoration"],b:[
+ ["lvl","Enhancement",[0,43,8],["Maelstrom Weapon","Rage of the Farseer","Spirit Weapons","Mindfulness"],0,0,"rb"],
+ ["dps","Enhancement",[17,34,0],["Maelstrom Weapon","Rage of the Farseer","Elemental Devastation","Totemic Focus"],["Weapon damage","Hit","Strength","Intellect","Crit"],{hu:["Pull előtt Lightning Shield és totemek","Távolsági mobot rank 1 Lightning Bolttal húzz","Auto attack folyamatosan, ne szakítsd meg a swinget","Stormstrike cooldownon","Earth Shock legmagasabb rankkal, vagy tartsd megszakításra"],en:["Pre-pull Lightning Shield and totems","Pull ranged mobs with rank 1 Lightning Bolt","Keep auto attacking, don't reset the swing","Stormstrike on cooldown","Earth Shock at max rank, or hold it to interrupt"]},"ts"],
+ ["dps","Elemental",[32,11,8],["Lightning Mastery","Elemental Fury","Thundering Strikes","Water Shield"],["Haste","Hit 17%","Spell Crit","Spell Piercing","Spell Damage","Intellect"],{hu:["Searing Totem pull előtt","Lightning Bolt","Flame Shock, lejáratkor újra","Lightning Mastery cooldownon","Chain Lightning csak Clearcasting procra; minden résben Lightning Bolt"],en:["Searing Totem before the pull","Lightning Bolt","Flame Shock, recast when it expires","Lightning Mastery on cooldown","Chain Lightning only on Clearcasting; Lightning Bolt in every gap"]},"ts"],
+ ["heal","Restoration",[0,17,34],["Riptide","Healing Way","Purification","Thundering Strikes"],["Healing Power","Spell Crit","Haste","Intellect","Spirit","Mp5"],{hu:["Pull előtt Water Shield és totemek","Riptide a tankon","Chain Heal, ha 2+ játékos sérült (a Riptide-os célpontra)","Healing Wave a tankra, enyhe sebzésnél kisebb rankkal","Lesser Healing Wave vészhelyzetben; Nature's Swiftness + teljes Healing Wave"],en:["Pre-pull Water Shield and totems","Keep Riptide on the tank","Chain Heal when 2+ are hurt, on the Riptide target","Healing Wave on the tank, downranked for light damage","Lesser Healing Wave in emergencies; Nature's Swiftness + full Healing Wave"]},"ts"],
+ ["pvp","Elemental",[31,20,0],["Lightning Mastery","Elemental Fury","Elemental Reach","Toughness"],0,0,"rb"]]},
+MA:{t:["Arcane","Fire","Frost"],b:[
+ ["lvl","Frost",[10,0,41],["Ice Barrier","Improved Cone of Cold","Winter's Chill","Arcane Concentration"],0,0,"rb"],
+ ["dps","Arcane",[32,16,3],["Arcane Power","Arcane Instability","Heating Up","Precision"],["Hit","Spell Damage","Crit","Spell Piercing","Haste","Intellect"],{hu:["Arcane Wrath pull előtt","Arcane Missiles minden Missile Barrage procra","Arcane Blast stackelés: sima mobon 1–2, eliteken 4-ig","Frostbolt lassításra és Missile Barrage-ért","Fire Blast a végére; kevés mananál wand"],en:["Arcane Wrath before the pull","Arcane Missiles on every Missile Barrage proc","Arcane Blast to build stacks: 1–2 on normal mobs, up to 4 on elites","Frostbolt to slow and to fish for Missile Barrage","Fire Blast to finish; wand when low on mana"]},"ts"],
+ ["dps","Fire",[16,32,3],["Combustion","Fire Power","Arcane Meditation","Precision"],["Hit","Spell Damage","Crit","Spell Piercing","Haste","Intellect"],{hu:["Pyroblast 3 Heating Up stacknél (pullra előre castolva)","Fire Blast cooldownon","Arcane Missiles Missile Barrage procra","Fireball töltelékként","Wand a mobok befejezéséhez"],en:["Pyroblast at 3 Heating Up stacks (precast on the pull)","Fire Blast on cooldown","Arcane Missiles on Missile Barrage","Fireball as filler","Wand to finish mobs"]},"ts"],
+ ["dps","Frost",[18,0,33],["Fingers of Frost","Ice Barrier","Winter's Chill","Arcane Meditation"],["Hit 17%","Crit","Spell Damage","Intellect","Spirit"],{hu:["Ice Lance fagyott célpontra (Fingers of Frost töltetekkel)","Frostbolt az első Fingers of Frost töltetért","Frostbolt az utolsó töltetre, rögtön utána Ice Lance","Ice Barrier, amikor eltört vagy lejár","Missile Barrage procra Arcane Missiles, egyébként Frostbolt"],en:["Ice Lance on a frozen target (Fingers of Frost charges)","Frostbolt for the first Fingers of Frost charge","Frostbolt on the last charge, then Ice Lance right after","Recast Ice Barrier when it breaks or runs low","Arcane Missiles on Missile Barrage, otherwise Frostbolt"]},"ts"],
+ ["pvp","Frost",[17,0,34],["Improved Counterspell","Ice Barrier","Cold Snap","Fingers of Frost"],0,0,"rb"]]},
+WL:{t:["Affliction","Demonology","Destruction"],b:[
+ ["lvl","Affliction",[37,14,0],["Siphon Life","Shadow Mastery","Improved Voidwalker","Wrack"],0,0,"rb"],
+ ["dps","Affliction",[35,11,5],["Wrack","Demonic Sacrifice","Shadow Mastery","Improved Shadow Bolt"],["Spell Power","Hit 12% (gear)","Crit","Haste","Spell Pierce","Intellect"],{hu:["Bane of Agony","Corruption","Siphon Life, lejáratkor frissítve","Shadow Bolt Shadow Trance procra","Drain Life minden résben"],en:["Bane of Agony","Corruption","Siphon Life, refreshed as it runs out","Shadow Bolt on a Shadow Trance proc","Drain Life in every gap"]},"ts"],
+ ["dps","Demonology",[2,31,18],["Demonic Pact","Master Demonologist","Suppression","Agonizing Flames"],["Spell Power","Hit 16%","Crit","Haste","Spell Pierce","Intellect"],{hu:["Bane of Doom, ha még legalább 1 percig él, egyébként Bane of Agony","A saját Curse-öd","Searing Pain, amikor a Demonic Brand lejárt","Immolate","Corruption"],en:["Bane of Doom with 1+ minute left, otherwise Bane of Agony","Your Curse","Searing Pain whenever Demonic Brand is down","Immolate","Corruption"]},"ts"],
+ ["dps","Destruction",[14,4,33],["Incinerate","Shadow and Flame","Demonic Sacrifice","Suppression"],["Spell Power","Hit 12% (gear)","Crit","Haste","Spell Pierce","Intellect"],{hu:["Bane of Doom 1+ percnél, egyébként Bane of Agony","A saját Curse-öd","Immolate","Corruption, lejáratkor frissítve","Conflagrate és Shadowburn, amikor készen állnak"],en:["Bane of Doom with 1+ minute left, otherwise Bane of Agony","Your Curse","Immolate","Corruption, refreshed as it runs out","Conflagrate and Shadowburn whenever ready"]},"ts"],
+ ["pvp","Destruction",[0,10,41],["Demonic Aegis","Incinerate","Shadow and Flame","Pyroclasm"],0,0,"rb"]]},
+DR:{t:["Balance","Feral Combat","Restoration"],b:[
+ ["lvl","Feral",[0,38,13],["Primal Bite","Leader of the Pack","Natural Reaction","Naturalist"],0,0,"rb"],
+ ["dps","Feral (Cat)",[9,32,10],["Shifting Power","Nature's Majesty","Rend and Tear","Ferocity"],["Crit","Hit 8%","Dodge/Parry reduction 6.5%","Haste","Weapon DPS","Agility","Strength"],{hu:["Rake, ha a célpont 6+ mp-ig él","Rip 5 combo pointnál, ha 6+ mp-ig él","Shred hátulról, Claw elölről a combo pointokért","Ferocious Bite 3+ combo pointnál befejezésnek","Shifting Power, amikor nem pazarol Energyt"],en:["Rake if the target lives 6+ seconds","Rip at 5 combo points if it lives 6+ seconds","Shred from behind, Claw from the front, to build points","Ferocious Bite at 3+ combo points to finish","Shifting Power when it won't waste Energy"]},"ts"],
+ ["tank","Feral (Bear)",[9,32,10],["Thick Hide","Feral Instinct","Lacerate","Primal Bite"],["Stamina"],{hu:["Faerie Fire-rel húzz","Maul egy célponton","Swipe csomagokon"],en:["Pull with Faerie Fire","Maul on a single target","Swipe on packs"]},"ts"],
+ ["heal","Restoration",[18,0,33],["Wild Growth","Nature's Swiftness","Improved Regrowth","Nature's Splendor"],["Healing Power","Crit","Haste","Spirit","Intellect","Mp5"],{hu:["Rejuvenation a csapatra, mielőtt jön a sebzés","Wild Growth, ha 3+ társ sérült","Regrowth a legnagyobb tüskékre","Swiftmend egy alacsony, HoT-os célponton","Halálos sebzésnél Nature's Swiftness + Healing Touch"],en:["Rejuvenation across the party before damage lands","Wild Growth when 3+ are hurt","Regrowth on the biggest spikes","Swiftmend on a low target with a HoT","For lethal damage, Nature's Swiftness + Healing Touch"]},"ts"],
+ ["dps","Balance",[35,0,16],["Moonkin Form","Dreamstate","Nature's Grace","Naturalist"],["Hit 17%","Spell Damage","Spell Penetration","Crit","Haste","Intellect"],{hu:["Wrath-szal húzz","Insect Swarm, aztán Moonfire","Egy Wrath, majd két Starfire","DoTok frissítése lejáratkor, újra Wrath-tal kezdve","Kevés mananál csak Wrath, a Moonfire-t hagyd lejárni"],en:["Pull with Wrath","Insect Swarm, then Moonfire","One Wrath, then two Starfire","Refresh the DoTs as they fall off, restart with Wrath","Low on mana: chain Wrath and let Moonfire drop"]},"ts"],
+ ["pvp","Restoration",[0,11,40],["Feral Charge","Wild Growth","Improved Regrowth","Nature's Swiftness"],0,0,"rb"]]}};
+
+const TIERS={
+dps:[["S",["WA","Fury"]],["A",["MA","Arcane"],["HU","Marksmanship"],["HU","Survival"],["WL","Affliction"],["SH","Enhancement"],["MA","Fire"],["HU","Beast Mastery"],["WL","Demonology"],["WL","Destruction"],["RO","Combat"],["PA","Retribution"]],["B",["WA","Arms"],["RO","Assassination"],["DR","Feral (Cat)"],["SH","Elemental"],["PR","Shadow"],["DR","Balance"],["MA","Frost"]],["C",["RO","Subtlety"]]],
+tank:[["S",["WA","Protection"]],["A",["PA","Protection"],["DR","Feral (Bear)"]]],
+heal:[["S",["PR","Holy"]],["A",["DR","Restoration"],["SH","Restoration"],["PA","Holy"],["PR","Discipline"]]],
+pvp:[["S",["HU","Marksmanship"],["RO","Subtlety"],["PR","Shadow"],["MA","Arcane"],["MA","Frost"],["DR","Restoration"]],["A",["PA","Retribution"],["HU","Beast Mastery"],["HU","Survival"],["PR","Discipline"],["WL","Affliction"],["WL","Demonology"],["DR","Feral (Cat)"]],["B",["WA","Protection"],["PA","Holy"],["PA","Protection"],["SH","Elemental"],["SH","Enhancement"],["SH","Restoration"],["MA","Fire"],["DR","Balance"],["DR","Feral (Bear)"]],["C",["WA","Fury"],["RO","Assassination"],["RO","Combat"],["PR","Holy"],["WL","Destruction"]],["D",["WA","Arms"]]],
+lvl:[["S+",["HU",""],["MA",""]],["S",["PA",""]],["A",["WL",""]],["B",["DR",""],["PR",""],["SH",""],["RO",""]],["C",["WA",""]]]};
+const TQ={"S+":["#e6cc80","#1b1408"],"S":["#ff8000","#1b0d00"],"A":["#a335ee","#fff"],"B":["#0070dd","#fff"],"C":["#1eff00","#062000"],"D":["#e8e8e8","#111"]};
+const TUNE=[["up","RO",{hu:"Zsivány: minden spec buffot kapott – ez a leghosszabb változáslista.",en:"Rogue: every spec buffed – the longest list of changes."}],["up","SH",{hu:"Sámán: Elemental és Enhancement buff.",en:"Shaman: Elemental and Enhancement buffed."}],["up","PR",{hu:"Pap: a Shadow kisebb buffot kapott.",en:"Priest: Shadow slightly buffed."}],["mix","PA",{hu:"Paladin: Holy gyógyítás-buff; a Ret threatje nőtt, a sebzése egyes képességeken csökkent.",en:"Paladin: Holy healing buffs; Ret gets more threat but less damage on some abilities."}],["mix","DR",{hu:"Druida: a Bear több Dodge-ot és Armort kapott, de kevesebb threatet termel.",en:"Druid: Bear gets more Dodge and Armour, but generates less threat."}],["down","HU",{hu:"Vadász: széles sebzéscsökkentés, főleg a PvP-burst ellen.",en:"Hunter: broad damage cuts, aimed mostly at PvP burst."}]];
+
+const R=[
+["human","A","WA PA HU RO PR MA WL","HU",{hu:"Ember",en:"Human"},{hu:"Stormwind sokoldalú, kitartó népe; a Foreverben először lehetnek vadászok is.",en:"Stormwind's adaptable, resilient people; in Forever they can be hunters for the first time."},
+ [["Will to Survive",0,"Megszünteti a kábítást.","Removes stuns."],["Perception",0,"20 mp-ig észleli a lopakodókat.","Detects stealthed enemies for 20 sec."],["Sword Specialization",1,"Kardokkal +2% krit.","Swords give +2% crit."],["The Human Spirit",1,"+5% Spirit.","+5% Spirit."]]],
+["dwarf","A","WA PA HU RO PR SH","SH",{hu:"Törpe",en:"Dwarf"},{hu:"Ironforge bányászai és harcosai; a törpe sámánnal a sámán a Szövetséghez is megérkezik.",en:"Ironforge's miners and fighters; the Dwarf Shaman brings shamans to the Alliance."},
+ [["Stoneform",0,"8 mp-ig immunis vérzésre, mérgekre és betegségekre, és kevesebb fizikai sebzést kap.","8 sec immunity to bleeds, poisons and diseases, plus less physical damage."],["Find Treasure",0,"Megmutatja a közeli kincsesládákat.","Tracks nearby treasure chests."],["Mace Specialization",1,"Buzogányokkal +1% krit.","Maces give +1% crit."],["Big Game Hunter",1,"+5% sebzés vadállatokra.","+5% damage to beasts."]]],
+["nightelf","A","WA HU RO PR DR","",{hu:"Éjelf",en:"Night Elf"},{hu:"Ősi, természetközeli nép Teldrassil fáiról, a druidizmus őrzői.",en:"An ancient, nature-bound people from the boughs of Teldrassil, keepers of druidism."},
+ [["Elune's Light",0,"15 mp-ig +10% krit.","+10% crit for 15 sec."],["Shadowmeld",0,"Mozdulatlanul lopakodó állapot.","Stealth while standing still."],["Quickness",1,"+1% kitérés és +2% futássebesség.","+1% dodge and +2% run speed."],["Wisp Spirit",1,"Halottként +75% futássebesség.","+75% run speed while dead."]]],
+["gnome","A","WA RO PR MA WL","PR",{hu:"Gnóm",en:"Gnome"},{hu:"Zseniális feltalálók Gnomereganból; a Foreverben papok is lehetnek.",en:"Brilliant inventors from Gnomeregan; in Forever they can become priests."},
+ [["Escape Artist",0,"Rövid immunitás gyökerezés és lassítás ellen.","Brief immunity to roots and snares."],["Eureka!",0,"A következő 3 varázslat olcsóbb és +10% hatású.","Next 3 spells cost less and deal or heal 10% more."],["Expansive Mind",1,"+5% maximális Mana, Rage vagy Energy.","+5% max Mana, Rage or Energy."],["Engineering Specialization",1,"Megbízhatóbb mérnöki eszközök.","Engineering devices are more reliable."]]],
+["skyA","A","WA HU RO MA DR","WA HU RO MA DR",{hu:"Skyborne – High Order",en:"Skyborne – High Order"},{hu:"Az új shen'dorei faj szövetségi ága. Zephras Isle-ról indulnak (1–12. szint), és mágusok lehetnek. Skyborne csomag szükséges hozzá.",en:"The Alliance branch of the new shen'dorei race. They start on Zephras Isle (levels 1–12) and can be mages. Requires a Skyborne pack."},
+ [["Walk on Air",0,"10 mp-ig siklik a levegőben.","Glide through the air for 10 sec."],["Read Ley Line",0,"Leyline-t aktivál: +100% Health- és Mana-regeneráció.","Activate a ley line for +100% Health and Mana regen."],["Wind Blessed",1,"+1% Haste mindenre.","+1% Haste on everything."],["Elemental Insight",1,"+5% sebzés elementálokra.","+5% damage to elementals."]]],
+["orc","H","WA HU RO SH MA WL","MA",{hu:"Ork",en:"Orc"},{hu:"A Horda harcos gerince, becsülettel és sámánhagyománnyal; újdonság az ork mágus.",en:"The warrior backbone of the Horde with a shamanic tradition; the Orc Mage is new."},
+ [["Blood Fury",0,"15 mp-ig +10% Attack és Spell Power.","+10% Attack and Spell Power for 15 sec."],["Shatter Curse",0,"8 mp-ig átok-immunitás és kevesebb mágikus sebzés.","8 sec curse immunity and less magic damage."],["Axe Specialization",1,"Fejszékkel +1% krit.","Axes give +1% crit."],["Hardiness",1,"20%-kal rövidebb kábítások.","Stuns last 20% shorter."]]],
+["undead","H","WA PA RO PR MA WL","PA",{hu:"Élőhalott",en:"Undead"},{hu:"A Forsaken szabad akaratú élőhalottai; a sokat várt élőhalott paladin a Forever sztárja.",en:"The free-willed Forsaken; the long-awaited Undead Paladin is Forever's headline combo."},
+ [["Will of the Forsaken",0,"Megszünteti a bűbájt, a félelmet és az alvást.","Removes charm, fear and sleep."],["Cannibalize",0,"Hullák elfogyasztásával 35% Health és Mana visszatöltés.","Eat corpses to regain 35% Health and Mana."],["Underwater Breathing",1,"300%-kal tovább bírja a víz alatt.","Breath lasts 300% longer."],["Touch of the Grave",1,"Támadásai néha életet szívnak el.","Attacks sometimes drain health."]]],
+["tauren","H","WA HU SH DR","",{hu:"Tauren",en:"Tauren"},{hu:"Békés, bikaszerű óriások Mulgore síkságairól, a Föld Anya hívei.",en:"Peaceful bull-like giants from the plains of Mulgore, children of the Earth Mother."},
+ [["War Stomp",0,"2 mp-re elkábítja a közeli ellenfeleket.","Stuns nearby enemies for 2 sec."],["Cultivation",0,"Gyógynövényt növeszt, amit Herbalism nélkül is le lehet szedni.","Grows herbs anyone can gather."],["Plainsrunning",1,"Minél tovább mozog, annál gyorsabb.","Gets faster the longer it keeps moving."],["Endurance",1,"+5% Health és +1% Hit.","+5% Health and +1% Hit."]]],
+["troll","H","WA HU RO PR SH MA WL","WL",{hu:"Troll",en:"Troll"},{hu:"A Darkspear törzs voodoo-mesterei; a Foreverben boszorkánymesterek is lehetnek.",en:"The Darkspear tribe's voodoo masters; in Forever they can be warlocks too."},
+ [["Berserking",0,"10 mp-ig +10% támadás- és varázslási sebesség.","+10% attack and cast speed for 10 sec."],["Rapid Regeneration",0,"Idővel 50% Health visszatöltés.","Regenerates 50% Health over time."],["Beast Slaying",1,"+5% sebzés vadállatokra.","+5% damage to beasts."],["Regeneration",1,"Harcban is regenerál 10%-ot.","10% Health regen continues in combat."]]],
+["skyH","H","WA HU RO SH DR","WA HU RO SH DR",{hu:"Skyborne – Windshaper",en:"Skyborne – Windshaper"},{hu:"Az új shen'dorei faj hordás ága. Zephras Isle-ról indulnak, és mágus helyett sámánok lehetnek. Skyborne csomag szükséges hozzá.",en:"The Horde branch of the new shen'dorei race. They start on Zephras Isle and can be shamans instead of mages. Requires a Skyborne pack."},
+ [["Walk on Air",0,"10 mp-ig siklik a levegőben.","Glide through the air for 10 sec."],["Skysight",0,"Elemental áldás: +10% futássebesség.","Elemental Blessing: +10% run speed."],["Wind Blessed",1,"+1% Haste mindenre.","+1% Haste on everything."],["Elemental Insight",1,"+5% sebzés elementálokra.","+5% damage to elementals."]]]];
+
+const D=[["Hall of Thanes",13,20,"Ironforge",1],["Ragefire Chasm",13,19,"Orgrimmar",0],["Ruins of Lordaeron",15,22,"Undercity",1],["Wailing Caverns",15,24,"The Barrens",0],["Deadmines",17,26,"Westfall",0],["Shadowfang Keep",20,30,"Silverpine Forest",0],["Stormwind Stockades",24,32,"Stormwind City",0],["Blackfathom Deeps",24,32,"Ashenvale",0],["Excavation Site: Wetlands",26,33,"Wetlands",1],["City of Dalaran",28,35,"Alterac Mountains",1],["Razorfen Kraul",29,38,"The Barrens",0],["Gnomeregan",29,38,"Dun Morogh",0],["Scarlet Graveyard",30,38,"Tirisfal Glades",0],["Scarlet Library",33,41,"Tirisfal Glades",0],["The Drowned City",35,42,"Stranglethorn Vale",1],["Scarlet Armory",36,44,"Tirisfal Glades",0],["Razorfen Downs",37,46,"The Barrens",0],["Scarlet Cathedral",38,46,"Tirisfal Glades",0],["Krol'dok Stronghold",40,47,"Riverglades",1],["Uldaman",41,51,"Badlands",0],["Zul'Farrak",44,54,"Tanaris",0],["Maraudon",46,55,"Desolace",0],["Alcaz Prison",48,55,"Dustwallow Marsh",1],["Sunken Temple",50,60,"Swamp of Sorrows",0],["Blackrock Depths",52,60,"Blackrock Mountain",0],["Dire Maul East",54,60,"Feralas",0],["Lower Blackrock Spire",55,60,"Blackrock Mountain",0],["Blackmaw Hold",55,60,"Azshara",1],["Dire Maul West",56,60,"Feralas",0],["Dire Maul North",56,60,"Feralas",0],["Shaper's Terrace",58,60,"Un'Goro Crater",1],["Stratholme Main Gate",58,60,"Eastern Plaguelands",0],["Stratholme Service Gate",58,60,"Eastern Plaguelands",0],["Scholomance",58,60,"Western Plaguelands",0],["Upper Blackrock Spire",59,60,"Blackrock Mountain",0]];
+const RAIDS=[[10,"Barrow Deeps","Mount Hyjal",1,{hu:"Kisebb, 10 fős belépő raid – ideális céhen belüli kis csapatoknak.",en:"A smaller 10-player entry raid – ideal for small guild groups."}],[20,"Hyjal Summit","Mount Hyjal",1,{hu:"Közepes, 20 fős raid a Hyjal-hegy csúcsán.",en:"A mid-size 20-player raid atop Mount Hyjal."}],[40,"Onyxia's Lair","Dustwallow Marsh",0,{hu:"A klasszikus 40 fős sárkányraid visszatér.",en:"The classic 40-player dragon raid returns."}]];
+const SYS=[[{hu:"Dual spec",en:"Dual spec"},{hu:"40-es szinttől, 50 aranyért a kaszttrénernél. A két spec között harcon kívül szabadon válthatsz.",en:"From level 40 for 50 gold at your class trainer. Swap freely between specs out of combat."}],[{hu:"Lovaglás",en:"Riding"},{hu:"40-es szinten Apprentice (90 arany, +60%, az első ló ingyen), 60-as szinten Journeyman (900 arany, +100%, epikus lovak).",en:"Apprentice at 40 (90 gold, +60%, first mount free), Journeyman at 60 (900 gold, +100%, epic mounts)."}],[{hu:"Szervertípusok",en:"Rulesets"},{hu:"Normal, PvP, RP, RP-PvP és Hardcore – mindegyikből egy „mega-realm” régiónként. A Hardcore 2026/27 telén indul.",en:"Normal, PvP, RP, RP-PvP and Hardcore – one mega-realm each per region. Hardcore launches winter 2026/27."}],[{hu:"Legacy rendszer",en:"Legacy system"},{hu:"Kihívások, perkek és jutalmak; minden karakterelőny egyetlen karakterrel is megszerezhető, és az altokat gyorsabban szintezed.",en:"Challenges, perks and rewards; every character advantage can be unlocked on one character, and alts level faster."}],[{hu:"Tábortűz",en:"Campfire"},{hu:"Tábort verhetsz, ahol pihenhetsz és bónuszokat kapsz.",en:"Make camp to rest up and earn bonuses."}],[{hu:"Gyűjtemények és új BG",en:"Collections & new BG"},{hu:"Fiókszintű transmog, játékok, hátasok és társak; új csatatér: Darkspear Islands.",en:"Account-wide transmog, toys, mounts and pets; new battleground: Darkspear Islands."}]];
+
+const Q=[
+ {q:{hu:"Milyen szerepet szeretnél?",en:"Which role do you want?"},o:[[{hu:"Tank",en:"Tank"},{WA:3,PA:3,DR:3}],[{hu:"Gyógyító",en:"Healer"},{PR:3,SH:3,PA:2,DR:2}],[{hu:"Sebzés (DPS)",en:"Damage (DPS)"},{WA:1,HU:2,RO:2,MA:2,WL:2,SH:1,PA:1,DR:1,PR:1}],[{hu:"Mindegy",en:"No preference"},{}]]},
+ {q:{hu:"Közelharc vagy távolság?",en:"Melee or ranged?"},o:[[{hu:"Közelharc",en:"Melee"},{WA:2,PA:2,RO:2,SH:1,DR:1}],[{hu:"Távolság",en:"Ranged"},{HU:2,MA:2,WL:2,PR:1,SH:1,DR:1}],[{hu:"Mindegy",en:"No preference"},{}]]},
+ {q:{hu:"Mit fogsz a legtöbbet csinálni?",en:"What will you do most?"},o:[[{hu:"Egyedül szintezni",en:"Level solo"},"0"],[{hu:"Dungeonok és raidek",en:"Dungeons and raids"},"23"],[{hu:"PvP",en:"PvP"},"4"],[{hu:"Egy kicsit mindent",en:"A bit of everything"},"012345"]]},
+ {q:{hu:"Mennyi WoW-tapasztalatod van?",en:"How much WoW experience do you have?"},o:[[{hu:"Kezdő vagyok",en:"I'm new"},"5"],[{hu:"Játszottam már",en:"I've played before"},""]]}];
+let ans=[3,2,3,1];
+
+let L="hu",tier="dps",sortKey="alpha",fac="all",cls="",q="",ca="WA",cb="MA",df="all",bc="WA",bf="all";
+try{L=localStorage.getItem("wowLang")||"hu";const a=JSON.parse(localStorage.getItem("wowQuiz")||"null");if(Array.isArray(a)&&a.length===4)ans=a;const s=localStorage.getItem("wowBuildCls");if(s&&B[s])bc=s}catch(e){}
+const $=s=>document.querySelector(s);
+const nm=k=>L==="hu"?C[k].hu:C[k].en;
+const ic=(k,cl="ico")=>`<svg class="${cl}"><use href="#ic-${k}"/></svg>`;
+
+function radar(keys,big){
+  const n=6,cx=150,cy=118,R0=big?84:78,ax=T[L].axes,one=keys.length===1;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*R0*v/5,cy+Math.sin(a)*R0*v/5]};
+  let g="";
+  for(let l=1;l<=5;l++)g+=`<polygon points="${[...Array(n).keys()].map(i=>pt(i,l).join(",")).join(" ")}" fill="${l===5?"rgba(255,209,0,.04)":"none"}" stroke="${l===5?"#6e5530":"#2c2a44"}" stroke-width="${l===5?1.5:1}"/>`;
+  for(let i=0;i<n;i++){const[x,y]=pt(i,5);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2c2a44"/>`}
+  keys.forEach((k,j)=>{const s=C[k].s,c=C[k].c;
+    g+=`<polygon points="${s.map((v,i)=>pt(i,v).join(",")).join(" ")}" fill="${c}" fill-opacity="${one?.28:.2}" stroke="${c}" stroke-width="2.5" ${j?'stroke-dasharray="6 4"':''}/>`;
+    s.forEach((v,i)=>{const[x,y]=pt(i,v);g+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${c}"/>`})});
+  ax.forEach((t,i)=>{const[x,y]=pt(i,big?6.1:6.35);const anc=Math.abs(x-cx)<5?"middle":x>cx?"start":"end";
+    g+=`<text x="${x}" y="${y+4}" text-anchor="${anc}" font-size="11.5" fill="#d8d0bc">${t}${one?` <tspan font-weight="700" fill="#ffd100">${C[keys[0]].s[i]}</tspan>`:""}</text>`});
+  return `<svg class="radar" viewBox="-14 0 328 236" role="img" aria-label="${keys.map(k=>nm(k)+": "+ax.map((t,i)=>t+" "+C[k].s[i]).join(", ")).join("; ")}">${g}</svg>`;
+}
+
+function drawTier(){
+  $("#board").innerHTML=TIERS[tier].map(([t,...sp])=>{const[bg,fg]=TQ[t];return `<div class="trow"><div class="tlab" style="background:${bg};color:${fg}"><span>${t}<small>${T[L].q[t]}</small></span></div><div class="tspecs">${sp.map(([k,s])=>`<span class="spec" style="--c:${C[k].c};--q:${bg}">${ic(k)}${s?s+" ":""}${nm(k)}</span>`).join("")}</div></div>`}).join("");
+  $("#tnote").textContent=T[L].notes[tier];
+  $("#qleg").innerHTML=["S+","S","A","B","C","D"].map(t=>`<span style="--q:${TQ[t][0]}"><i></i>${t} = ${T[L].q[t]}</span>`).join("");
+  document.querySelectorAll("[data-tier]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tier===tier));
+  $("#tun").innerHTML=TUNE.map(([d,k,t])=>`<li><i class="${d}">${d==="up"?"▲":d==="down"?"▼":"◆"}</i><span>${t[L]}</span></li>`).join("");
+}
+
+function drawBuilds(){
+  $("#pors").innerHTML=ORDER.map(k=>`<button class="por" data-bc="${k}" aria-pressed="${k===bc}" style="--c:${C[k].c}"><span class="ring">${ic(k)}</span>${nm(k)}</button>`).join("");
+  const X=B[bc],c=C[bc];
+  const types=["all",...new Set(X.b.map(b=>b[0]))];
+  if(!types.includes(bf))bf="all";
+  const list=X.b.filter(b=>bf==="all"||b[0]===bf);
+  $("#bbody").innerHTML=`<div class="bhead" style="--c:${c.c}"><h3>${nm(bc)}</h3><span>${X.t.join(" · ")}</span></div>
+   <div class="bftabs" role="group" aria-label="Build type">${types.map(t=>`<button class="btn" data-bf="${t}" aria-pressed="${t===bf}">${T[L].bt[t]}</button>`).join("")}</div>
+   <div class="bgrid">${list.map(([ty,sp,split,keys,st,rot,src])=>{const tot=split.reduce((a,b)=>a+b,0);return `<article class="parch">
+    <span class="ptag ${ty}">${T[L].bt[ty]}</span><h4>${sp}</h4><div style="font:500 14px 'Alegreya Sans',sans-serif;color:#6a4a20">${T[L].bTitle[ty]} · ${split.join("/")}</div>
+    <div class="split" role="img" aria-label="${X.t.map((t,i)=>t+" "+split[i]).join(", ")}">${split.map(v=>`<i style="width:${v/tot*100}%">${v>=5?v:""}</i>`).join("")}</div>
+    <div class="trees">${X.t.map((t,i)=>`<span><b>${split[i]}</b> ${t}</span>`).join("")}</div>
+    <div class="pl">${T[L].keyT}</div><div class="talents">${keys.map(k=>`<span class="talent">${k}</span>`).join("")}</div>
+    ${st?`<div class="pl">${T[L].statT}</div><div class="stats">${st.map((s,i)=>`${i?"<em>›</em>":""}<span>${s}</span>`).join("")}</div>`:""}
+    ${rot?`<div class="pl">${ty==="lvl"?(L==="hu"?"Tipp":"Tip"):T[L].rotT}</div><ol>${rot[L].map(r=>`<li>${r}</li>`).join("")}</ol>`:""}
+    <div class="bsrc">${src==="ts"?T[L].srcTs:T[L].srcRb}</div></article>`}).join("")}</div>`;
+}
+
+function drawClasses(){
+  const sel=$("#sort");
+  sel.innerHTML=`<option value="alpha">${T[L].sortAlpha}</option>`+T[L].axes.map((a,i)=>`<option value="${i}">${a}</option>`).join("");
+  sel.value=sortKey;
+  const keys=[...ORDER];
+  if(sortKey==="alpha")keys.sort((a,b)=>nm(a).localeCompare(nm(b),L));
+  else keys.sort((a,b)=>C[b].s[+sortKey]-C[a].s[+sortKey]||nm(a).localeCompare(nm(b),L));
+  const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+  $("#cgrid").innerHTML=keys.map(k=>{const c=C[k],i=L==="hu"?0:1;return `<article class="ccard tip" style="--c:${c.c}">
+    <div class="chead"><div class="badge">${ic(k)}</div><div><h3>${nm(k)}</h3>${L==="hu"?`<span class="en">${c.en}</span>`:""}</div></div>
+    <div class="meta">${[...c.r].map(r=>`<span class="pill">${T[L].roles[r]}</span>`).join("")}<span class="pill">${T[L].armor}: ${c.arm[i]}</span></div>
+    ${radar([k])}<p>${c.d[L]}</p><p class="best">${T[L].best} <b>${c.b}</b></p>
+    <details><summary>${T[L].details}</summary>
+      <div class="specs">${c.sp.map(([s,r])=>`<span><b>${s}</b><em>${T[L].roles[r]}</em></span>`).join("")}<span><b>${T[L].res}</b><em>${c.res[i]}</em></span></div>
+      <div class="pc"><div><h4 class="up">${T[L].pros}</h4><ul>${li(c.p[L])}</ul></div><div><h4 class="down">${T[L].cons}</h4><ul>${li(c.n[L])}</ul></div></div>
+    </details></article>`}).join("");
+}
+
+function drawCompare(){
+  const opts=k=>ORDER.map(o=>`<option value="${o}" ${o===k?"selected":""}>${nm(o)}</option>`).join("");
+  $("#ca").innerHTML=opts(ca);$("#cb").innerHTML=opts(cb);
+  $("#cmpfig").innerHTML=radar(ca===cb?[ca]:[ca,cb],1);
+  const A=C[ca],Bc=C[cb],same=ca===cb;
+  $("#ctable").innerHTML=`<thead><tr><th></th><th style="color:${A.c};text-align:right">${nm(ca)}</th><th style="color:${Bc.c};text-align:right">${same?"":nm(cb)}</th></tr></thead><tbody>`+
+   T[L].axes.map((t,i)=>{const a=A.s[i],b=Bc.s[i];return `<tr><td>${t}</td><td class="n ${a>b?"win":""}">${a}</td><td class="n ${b>a?"win":""}">${same?"":b}</td></tr>`}).join("")+
+   `<tr><td><b>Σ</b></td><td class="n">${A.s.reduce((x,y)=>x+y)}</td><td class="n">${same?"":Bc.s.reduce((x,y)=>x+y)}</td></tr></tbody>`;
+}
+
+function drawFinder(){
+  $("#qs").innerHTML=Q.map((x,qi)=>`<div class="q"><h3>${qi+1}. ${x.q[L]}</h3><div class="tabs" role="group" aria-label="${x.q[L]}">${x.o.map((o,oi)=>`<button class="btn" data-q="${qi}" data-o="${oi}" aria-pressed="${ans[qi]===oi}">${o[0][L]}</button>`).join("")}</div></div>`).join("");
+  const sc={};ORDER.forEach(k=>sc[k]=0);
+  [0,1].forEach(qi=>{const w=Q[qi].o[ans[qi]][1];for(const k in w)sc[k]+=w[k]});
+  [2,3].forEach(qi=>{const ax=Q[qi].o[ans[qi]][1];if(!ax)return;ORDER.forEach(k=>{let v=0;for(const a of ax)v+=C[k].s[+a];sc[k]+=v/ax.length*(qi===3?.8:1.2)})});
+  const max=Math.max(...Object.values(sc))||1;
+  const top=ORDER.slice().sort((a,b)=>sc[b]-sc[a]||C[b].s.reduce((x,y)=>x+y)-C[a].s.reduce((x,y)=>x+y)).slice(0,5);
+  $("#res").innerHTML=`<h3>${T[L].whyTop} <span style="color:${C[top[0]].c}">${nm(top[0])}</span></h3>`+top.map((k,i)=>{const p=Math.round(sc[k]/max*100);return `<div class="rrow ${i?"":"top"}" style="--c:${C[k].c}">${ic(k)}<div><b>${nm(k)}</b><div class="xp"><i style="width:${p}%"></i></div></div><span class="pct">${p}%</span></div>`}).join("")+`<p class="why">${C[top[0]].d[L]}</p>`;
+}
+
+function drawRaces(){
+  $("#facTabs").innerHTML=["all","A","H"].map(f=>`<button class="btn" data-fac="${f}" aria-pressed="${f===fac}">${f==="all"?T[L].all:T[L][f]}</button>`).join("");
+  const cs=$("#clsF");cs.innerHTML=`<option value="">${T[L].anyCls}</option>`+ORDER.map(k=>`<option value="${k}">${nm(k)}</option>`).join("");cs.value=cls;
+  $("#q").placeholder=T[L].search;
+  const list=R.filter(r=>(fac==="all"||r[1]===fac)&&(!cls||r[2].split(" ").includes(cls))&&(!q||(r[4].hu+" "+r[4].en).toLowerCase().includes(q)));
+  $("#rgrid").innerHTML=list.length?list.map(r=>{const have=r[2].split(" "),nw=r[3].split(" ");return `<article class="rcard tip">
+    <div class="rhead"><h3>${r[4][L]}</h3><span class="fac ${r[1]}">${T[L][r[1]]}</span></div>
+    <p>${r[5][L]}</p>
+    <ul class="racials">${r[6].map(([n,p,h,e])=>`<li><b>${n}</b>${p?`<span class="pas">${T[L].passive}</span>`:""} – ${L==="hu"?h:e}</li>`).join("")}</ul>
+    <div class="chips">${ORDER.map(k=>`<span class="chip${have.includes(k)?(nw.includes(k)?" new":""):" off"}" style="--c:${C[k].c}">${ic(k)}${nm(k)}</span>`).join("")}</div></article>`}).join(""):`<p class="empty">${T[L].none}</p>`;
+}
+
+function drawMatrix(){
+  const cnt=k=>R.filter(r=>r[2].split(" ").includes(k)).length;
+  $("#mtx").innerHTML=`<thead><tr><th></th>${ORDER.map(k=>`<th style="--c:${C[k].c}">${ic(k)}${nm(k)}</th>`).join("")}</tr></thead><tbody>`+
+   R.map(r=>{const h=r[2].split(" "),n=r[3].split(" ");return `<tr><th>${r[4][L]}<small>${T[L][r[1]]}</small></th>${ORDER.map(k=>h.includes(k)?(n.includes(k)?`<td class="s">★</td>`:`<td class="y">✓</td>`):`<td class="n">·</td>`).join("")}</tr>`}).join("")+
+   `</tbody><tfoot><tr><td style="text-align:left;padding-left:14px">${T[L].total}</td>${ORDER.map(k=>`<td>${cnt(k)}</td>`).join("")}</tr></tfoot>`;
+}
+
+function drawDungeons(){
+  const pos=v=>((v-10)/50*100).toFixed(2);
+  const list=D.filter(d=>df==="all"||(df==="new"&&d[4])||(df==="low"&&d[1]<40)||(df==="high"&&d[1]>=40));
+  $("#dlist").innerHTML=`<div class="axis"><span></span><div class="tk">${[10,20,30,40,50,60].map(v=>`<span style="left:${pos(v)}%">${v}</span>`).join("")}</div><span class="lv">${T[L].lvl}</span></div>`+
+   list.map(d=>`<div class="drow ${d[4]?"nw":""}"><div class="dname"><b>${d[0]}</b><small>${d[3]}</small></div><div class="track"><i style="left:${pos(d[1])}%;width:${((d[2]-d[1])/50*100).toFixed(2)}%"></i></div><span class="lv">${d[1]}–${d[2]}</span></div>`).join("");
+  document.querySelectorAll("[data-df]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.df===df));
+  $("#raids").innerHTML=RAIDS.map(([s,n,l,nw,d])=>`<div class="raid frame">${nw?`<span class="nwb">${L==="hu"?"ÚJ":"NEW"}</span>`:""}<div class="sz">${s}<small>${L==="hu"?"fő":"players"}</small></div><h3>${n}</h3><p>${l}</p><p style="margin-top:6px">${d[L]}</p></div>`).join("");
+  $("#sys").innerHTML=SYS.map(([h,p])=>`<div class="tip"><h4>${h[L]}</h4><p>${p[L]}</p></div>`).join("");
+}
+
+function countdown(){
+  const ms=Date.UTC(2026,11,9,23,0,0)-Date.now(),el=$("#cd");
+  if(ms<=0){el.textContent=T[L].open;return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  el.textContent=`${d} ${T[L].days} ${h} ${T[L].hours} ${m} ${T[L].mins}`;
+}
+
+function setLang(l){
+  L=l;try{localStorage.setItem("wowLang",l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=T[l][el.dataset.t];if(v!=null)el.textContent=v});
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  document.title=(l==="hu"?"Azeroth Kalauz":"Azeroth Guide")+" – WoW: Forever";
+  drawTier();drawBuilds();drawClasses();drawCompare();drawFinder();drawRaces();drawMatrix();drawDungeons();countdown();
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.lang)setLang(b.dataset.lang);
+  else if(b.dataset.tier){tier=b.dataset.tier;drawTier()}
+  else if(b.dataset.bc){bc=b.dataset.bc;bf="all";try{localStorage.setItem("wowBuildCls",bc)}catch(e){}drawBuilds()}
+  else if(b.dataset.bf){bf=b.dataset.bf;drawBuilds()}
+  else if(b.dataset.fac){fac=b.dataset.fac;drawRaces()}
+  else if(b.dataset.df){df=b.dataset.df;drawDungeons()}
+  else if(b.dataset.q){ans[+b.dataset.q]=+b.dataset.o;try{localStorage.setItem("wowQuiz",JSON.stringify(ans))}catch(e){}drawFinder()}
+});
+$("#sort").addEventListener("change",e=>{sortKey=e.target.value;drawClasses()});
+$("#clsF").addEventListener("change",e=>{cls=e.target.value;drawRaces()});
+$("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();drawRaces()});
+$("#ca").addEventListener("change",e=>{ca=e.target.value;drawCompare()});
+$("#cb").addEventListener("change",e=>{cb=e.target.value;drawCompare()});
+setLang(L);
+const cdTimer=setInterval(countdown,30000);
+}
+</script>
+<a href="../" class="bcs-back" style="position:fixed;left:12px;bottom:12px;z-index:9999;font:600 13px/1 system-ui,sans-serif;padding:9px 13px;border-radius:999px;background:rgba(20,42,68,.92);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Bronz Csaba portfólió</a>
+</body>
+</html>

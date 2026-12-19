@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tincs Fodrászat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: meleg, magabiztos szalon, rövid tegező mondatok
+   IDEA: a szalon tükre és foglalási könyve – a foglaló maga a fő elem
+   PICTURE: íves szalontükör, benne bordó szék és nagy olló
+   COLOUR and TYPE: púder #f4e4e1, bordó #6e1f33, réz #d98a3a; DM Serif Display + Manrope
+   LAYOUT: fejléc, hős + kép, árlista, foglaló egy oszlopban, csapat, elérhetőség, admin a #admin alatt */
+:root{color-scheme:light dark;--bg:light-dark(#f4e4e1,#1b0f12);--card:light-dark(#fffaf8,#2a181c);--ink:light-dark(#2a1418,#f6e7e9);--mute:light-dark(#6d5458,#c9aeb3);--wine:light-dark(#6e1f33,#e2899c);--wineBg:light-dark(#6e1f33,#4a1523);--cu:light-dark(#c7762b,#e9a55e);--line:light-dark(#e3cbc7,#3d262b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,44px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--wine);color:light-dark(#fff,#1b0f12);font:800 16px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--wine);border:2px solid var(--wine)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:28px "DM Serif Display",serif;color:var(--wine);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600}nav a:hover{background:var(--line)}
+</style>
+<header><div class="wrap"><a class="logo" href="#">Tincs</a><nav><a href="#arak">Árak</a><a href="#foglalas">Foglalás</a><a href="#csapat">Csapat</a><a href="#elerhetoseg">Elérhetőség</a><a href="#admin">Szalon admin</a></nav></div></header>
+
+<div id="site">
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);color:var(--wine)}
+.hero p{font-size:17px;max-width:46ch;color:var(--mute)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.hero svg{width:100%;height:auto;max-height:460px}
+.facts{display:flex;gap:22px;flex-wrap:wrap;font-weight:600}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band hero"><div class="wrap">
+ <div>
+  <h1>Foglalj időpontot három kattintással</h1>
+  <p>Vágás, festés, balayage és alkalmi frizura Győr belvárosában. Válaszd ki, mit szeretnél és kihez, a szabad időpontokat azonnal látod.</p>
+  <div class="cta"><a class="btn" href="#foglalas">Időpontot foglalok</a><a class="btn ghost" href="#arak">Árlista</a></div>
+  <div class="facts"><span>H–P 9–18</span><span>Szo 9–14</span><span>Vasárnap zárva</span></div>
+ </div>
+ <svg viewBox="0 0 480 440" role="img" aria-label="Szalontükör, előtte fodrászszék és olló">
+  <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#e9c9c6" stop-opacity=".7"/></linearGradient>
+  <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d2a44"/><stop offset="1" stop-color="#4c1222"/></linearGradient></defs>
+  <ellipse cx="240" cy="418" rx="200" ry="16" fill="#000" opacity=".12"/>
+  <path d="M90 400V170a150 150 0 0 1 300 0v230z" fill="#d98a3a"/>
+  <path d="M108 400V172a132 132 0 0 1 264 0v228z" fill="url(#mg)"/>
+  <path d="M140 120l60-60M160 160l100-100" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+  <rect x="226" y="360" width="28" height="44" fill="#3a3033"/><ellipse cx="240" cy="408" rx="70" ry="12" fill="#3a3033"/>
+  <rect x="150" y="300" width="180" height="62" rx="22" fill="url(#cg)"/>
+  <rect x="170" y="178" width="140" height="140" rx="40" fill="url(#cg)"/>
+  <rect x="182" y="190" width="116" height="20" rx="10" fill="#fff" opacity=".18"/>
+  <rect x="132" y="280" width="34" height="58" rx="14" fill="#5a1828"/><rect x="314" y="280" width="34" height="58" rx="14" fill="#5a1828"/>
+  <g transform="translate(330 90) rotate(35)"><path d="M0 0l12 120-12 18-12-18z" fill="#cfd4da"/><path d="M0 0l12 120" stroke="#fff" stroke-width="3" opacity=".7"/>
+   <g transform="rotate(-22)"><path d="M0 0l10 118-10 16-10-16z" fill="#aeb5bd"/></g>
+   <circle cx="-22" cy="160" r="20" fill="none" stroke="#d98a3a" stroke-width="10"/><circle cx="26" cy="156" r="20" fill="none" stroke="#d98a3a" stroke-width="10"/><circle cx="2" cy="128" r="6" fill="#6e1f33"/></g>
+ </svg>
+</div></section>
+
+<style>
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}
+.pr{display:flex;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.pr b{font-size:17px}.pr small{display:block;color:var(--mute);font-size:14px}
+.pr .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.pr .p{white-space:nowrap;font-weight:800;color:var(--wine)}
+.pr button{background:none;border:0;color:var(--cu);font:700 14px Manrope;cursor:pointer;min-height:44px;padding:0 6px}
+</style>
+<section class="band" id="arak" style="background:var(--card)"><div class="wrap">
+ <h2>Árlista</h2>
+ <div class="prices" id="prices"></div>
+ <p class="note">Mintaszalon: a nevek, árak és a cím kitaláltak, a saját adataidra cserélhetők.</p>
+</div></section>
+
+<style>
+.book{max-width:760px;margin:0 auto}
+.step{margin:26px 0}.step h3{font:800 15px Manrope;color:var(--mute);margin-bottom:10px}
+.step h3 span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--wine);color:light-dark(#fff,#1b0f12);margin-right:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope;cursor:pointer;text-align:left}
+.chip small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.chip[aria-pressed=true]{border-color:var(--wine);background:var(--wineBg);color:#fff}.chip[aria-pressed=true] small{color:#f1d3d9}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.days .chip{flex:none;scroll-snap-align:start;text-align:center;min-width:72px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.times .chip{text-align:center;white-space:nowrap}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:14px}.form .full{grid-column:1/-1}
+input,textarea{font:16px Manrope;padding:11px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.sum{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding:18px;border-radius:18px;background:var(--wineBg);color:#fff;margin-top:22px}
+.sum .btn{background:#d98a3a;color:#2a1418}
+.msg{padding:12px 14px;border-radius:12px;background:light-dark(#fde9d4,#3d2a17);margin-top:12px}
+.ok{padding:28px;border-radius:20px;background:var(--card);border:2px solid var(--wine);text-align:center}
+.ok .code{font:44px "DM Serif Display",serif;color:var(--wine);letter-spacing:.06em}
+@media(max-width:600px){.form{grid-template-columns:1fr}}
+</style>
+<section class="band" id="foglalas"><div class="wrap book">
+ <h2>Időpontfoglalás</h2>
+ <p class="note" id="mode">Kapcsolódás a foglalási rendszerhez…</p>
+ <div id="flow">
+  <div class="step"><h3><span>1</span>Szolgáltatás</h3><div class="chips" id="svc"></div></div>
+  <div class="step"><h3><span>2</span>Fodrász</h3><div class="chips" id="stf"></div></div>
+  <div class="step"><h3><span>3</span>Nap</h3><div class="days" id="days"></div></div>
+  <div class="step"><h3><span>4</span>Szabad időpontok</h3><div class="times" id="times"></div></div>
+  <div class="step"><h3><span>5</span>Adataid</h3>
+   <form class="form" id="f" novalidate>
+    <label>Név*<input id="fn" autocomplete="name" required></label>
+    <label>Telefonszám*<input id="fp" type="tel" autocomplete="tel" required placeholder="+36 30 123 4567"></label>
+    <label class="full">E-mail<input id="fe" type="email" autocomplete="email"></label>
+    <label class="full">Megjegyzés<textarea id="fm" rows="2" placeholder="Pl. hosszú, vastag haj"></textarea></label>
+   </form>
+  </div>
+  <div class="sum"><div id="sumTxt">Válassz szolgáltatást és időpontot.</div><button class="btn" id="go" type="button">Foglalás véglegesítése</button></div>
+  <div id="err"></div>
+ </div>
+ <div id="done" hidden></div>
+</div></section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.tm{background:var(--card);border-radius:20px;padding:22px}
+.tm svg{width:72px;height:72px;margin-bottom:10px}.tm h3{font-size:26px}.tm p{margin:0;color:var(--mute)}
+</style>
+<section class="band" id="csapat" style="background:var(--card)"><div class="wrap">
+ <h2>A csapat</h2><div class="team" id="team"></div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.contact b{display:block;color:var(--wine);font-size:14px}
+footer{background:var(--wineBg);color:#f6e7e9;padding:24px max(5vw,16px);font-size:14px}
+</style>
+<section class="band" id="elerhetoseg"><div class="wrap">
+ <h2>Elérhetőség</h2>
+ <div class="contact">
+  <div><b>Cím</b>Győr, Fő utca 12. (mintacím)</div>
+  <div><b>Telefon</b><a href="tel:+36301234567" style="color:inherit">+36 30 123 4567</a></div>
+  <div><b>Nyitvatartás</b>Hétfő–péntek 9:00–18:00<br>Szombat 9:00–14:00<br>Vasárnap zárva</div>
+  <div><b>Lemondás</b>Kérjük, legalább 24 órával előtte jelezd telefonon.</div>
+ </div>
+</div></section>
+</div>
+
+<style>
+#admin .head{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+#admin .head label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.kpi{display:flex;gap:28px;flex-wrap:wrap;margin:10px 0 22px}.kpi div{font-size:14px;color:var(--mute)}.kpi b{display:block;font:40px "DM Serif Display",serif;color:var(--wine)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.col{background:var(--card);border-radius:18px;padding:16px}.col h3{font-size:24px}
+.bk{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 10px}
+.bk .t{font:800 18px Manrope;color:var(--wine);white-space:nowrap}.bk small{color:var(--mute)}
+.bk .act{grid-column:2;display:flex;gap:8px;flex-wrap:wrap}
+.bk button{min-height:36px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px Manrope;padding:0 12px;cursor:pointer}
+.bk button.danger{border-color:#c0392b;color:#c0392b}
+</style>
+<section class="band" id="admin" hidden><div class="wrap">
+ <h2>Szalon admin – napi foglalások</h2>
+ <div class="head">
+  <label>Nap<input type="date" id="ad"></label>
+  <button class="btn ghost" id="aprev" type="button">‹ Előző</button><button class="btn ghost" id="anext" type="button">Következő ›</button>
+  <a class="btn" href="#">Vissza a weboldalra</a>
+ </div>
+ <div class="kpi" id="kpi"></div>
+ <div class="cols" id="cols"></div>
+ <p class="note">Prototípus: a foglalási adatokat a tulajdonos, a szerkesztők és a foglalni jogosult megosztott felhasználók láthatják. Éles üzemhez saját szerver és adatvédelmi tájékoztató kell.</p>
+</div></section>
+
+<footer><div class="wrap">© Tincs Fodrászat – mintaoldal. Az online foglalás ingyenes, fizetés a helyszínen.</div></footer>
+
+<script>
+{
+const SV=[
+ {id:'noi',n:'Női vágás + szárítás',m:60,p:8900,d:'Konzultáció, mosás, vágás, beszárítás'},
+ {id:'ferfi',n:'Férfi hajvágás',m:30,p:4900,d:'Mosással, formázással'},
+ {id:'gyerek',n:'Gyermek hajvágás',m:30,p:3500,d:'12 éves korig'},
+ {id:'szakall',n:'Szakálligazítás',m:30,p:3000,d:'Kontúr, forró törölköző'},
+ {id:'tofest',n:'Tőfestés',m:90,p:14900,d:'Vágással és szárítással'},
+ {id:'balayage',n:'Balayage',m:150,p:29900,d:'Szőkítés, tonizálás, vágás'},
+ {id:'alkalmi',n:'Alkalmi frizura',m:60,p:12000,d:'Esküvő, ballagás, bál'}];
+const ST=[{id:'reka',n:'Réka',r:'Festés és balayage',c:'#c7762b'},{id:'bence',n:'Bence',r:'Férfi vágás, szakáll',c:'#6e1f33'},{id:'dora',n:'Dóra',r:'Női és alkalmi frizurák',c:'#a04a63'}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ft=n=>n.toLocaleString('hu-HU')+' Ft';
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const open=d=>{const w=d.getDay();return w===0?null:w===6?[540,840]:[540,1080]};
+const DN=['V','H','K','Sze','Cs','P','Szo'];
+const sv=id=>SV.find(x=>x.id===id),stn=id=>ST.find(x=>x.id===id)?.n||id;
+
+let db=null;let mem={slots:{},bookings:{}};
+try{const s=localStorage.getItem('tincs-demo');if(s)mem=JSON.parse(s)}catch(e){}
+const saveMem=()=>{try{localStorage.setItem('tincs-demo',JSON.stringify(mem))}catch(e){}};
+const S={
+ async slots(date){if(db){const q=await db.collection('slots').where('date','==',date).get();return q.docs.map(x=>x.data())}return Object.values(mem.slots).filter(x=>x.date===date)},
+ async bookings(date){if(db){const q=await db.collection('bookings').where('date','==',date).get();return q.docs.map(x=>x.data())}return Object.values(mem.bookings).filter(x=>x.date===date)},
+ async put(b,sl){if(db){for(const s of sl)await db.doc('slots/'+s.id).set(s);await db.doc('bookings/'+b.id).set(b);return}sl.forEach(s=>mem.slots[s.id]=s);mem.bookings[b.id]=b;saveMem()},
+ async del(b){if(db){for(const id of b.slots)await db.doc('slots/'+id).delete();await db.doc('bookings/'+b.id).delete();return}b.slots.forEach(id=>delete mem.slots[id]);delete mem.bookings[b.id];saveMem()}
+};
+const mode=$('#mode');
+const demoTxt='Demó mód: a foglalások csak ebben a böngészőben tárolódnak.';
+const tmo=setTimeout(()=>{if(!db)mode.textContent=demoTxt},10000);
+(async()=>{try{if(window.claude&&claude.use){const d=await claude.use('db');if(d){db=d;clearTimeout(tmo);mode.textContent='Élő foglalási rendszer: a szabad időpontok mindenkinek frissülnek.';loadDay();if(!$('#admin').hidden)loadAdmin()}else{clearTimeout(tmo);mode.textContent=demoTxt}}else{clearTimeout(tmo);mode.textContent=demoTxt}}catch(e){mode.textContent=demoTxt}})();
+
+/* árlista + csapat */
+$('#prices').innerHTML=SV.map(s=>`<div class="pr"><div><b>${s.n}</b><small>${s.d} · ${s.m} perc</small></div><span class="dots"></span><span class="p">${ft(s.p)}</span><button type="button" data-book="${s.id}">Foglalás</button></div>`).join('');
+$('#prices').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;st.sv=b.dataset.book;st.time=null;renderSvc();renderTimes();$('#foglalas').scrollIntoView({behavior:'smooth'})});
+$('#team').innerHTML=ST.map(t=>`<div class="tm"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="${t.c}"/><circle cx="36" cy="30" r="13" fill="#f4e4e1"/><path d="M14 62a22 18 0 0 1 44 0" fill="#f4e4e1"/></svg><h3>${t.n}</h3><p>${t.r}</p></div>`).join('')+'<p class="note">A csapattagok kitalált mintaszereplők.</p>';
+
+/* foglaló állapot */
+const st={sv:null,stf:'any',date:null,time:null,busy:[]};
+const today=new Date();const DAYS=[];for(let i=0;i<21;i++){const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+i);if(open(d))DAYS.push(d)}
+st.date=ymd(DAYS[0]);
+const renderSvc=()=>{$('#svc').innerHTML=SV.map(s=>`<button type="button" class="chip" data-v="${s.id}" aria-pressed="${st.sv===s.id}">${s.n}<small>${s.m} perc · ${ft(s.p)}</small></button>`).join('');sum()};
+const renderStf=()=>{$('#stf').innerHTML=[{id:'any',n:'Bárki',r:'Az első szabad fodrász'},...ST].map(t=>`<button type="button" class="chip" data-v="${t.id}" aria-pressed="${st.stf===t.id}">${t.n}<small>${t.r}</small></button>`).join('')};
+const renderDays=()=>{$('#days').innerHTML=DAYS.map(d=>{const k=ymd(d);return`<button type="button" class="chip" data-v="${k}" aria-pressed="${st.date===k}">${DN[d.getDay()]}<small>${d.getMonth()+1}.${d.getDate()}.</small></button>`}).join('')};
+const freeFor=(sid,t,dur)=>{for(let k=0;k<dur;k+=30)if(st.busy.some(b=>b.stylist===sid&&b.t===t+k))return false;return true};
+const whoFree=(t,dur)=>(st.stf==='any'?ST.map(x=>x.id):[st.stf]).find(id=>freeFor(id,t,dur));
+function renderTimes(){
+ const box=$('#times');if(!st.sv){box.innerHTML='<p class="note">Előbb válassz szolgáltatást.</p>';return}
+ const d=pd(st.date),o=open(d),dur=sv(st.sv).m;const now=new Date();const isToday=st.date===ymd(now);const nowM=now.getHours()*60+now.getMinutes()+30;
+ let h='',n=0;for(let t=o[0];t+dur<=o[1];t+=30){const ok=(!isToday||t>nowM)&&whoFree(t,dur);if(ok)n++;h+=`<button type="button" class="chip" data-v="${t}" aria-pressed="${st.time===t}" ${ok?'':'disabled'}>${hm(t)}</button>`}
+ box.innerHTML=n?h:'<p class="note">Erre a napra nincs szabad időpont ehhez a szolgáltatáshoz. Próbálj másik napot vagy fodrászt.</p>';
+ if(st.time!==null&&!(whoFree(st.time,dur))){st.time=null}sum()}
+async function loadDay(){$('#times').innerHTML='<p class="note">Szabad időpontok betöltése…</p>';try{st.busy=await S.slots(st.date)}catch(e){st.busy=[]}renderTimes()}
+function sum(){const s=sv(st.sv);const d=pd(st.date);$('#sumTxt').innerHTML=s&&st.time!==null?`<b>${esc(s.n)}</b><br>${d.getMonth()+1}. ${d.getDate()}. (${DN[d.getDay()]}) ${hm(st.time)} · ${st.stf==='any'?'bárki':esc(stn(st.stf))} · ${ft(s.p)}`:'Válassz szolgáltatást és időpontot.'}
+const pick=(sel,fn)=>$(sel).addEventListener('click',e=>{const b=e.target.closest('.chip');if(b&&!b.disabled)fn(b.dataset.v)});
+pick('#svc',v=>{st.sv=v;renderSvc();renderTimes()});
+pick('#stf',v=>{st.stf=v;renderStf();renderTimes()});
+pick('#days',v=>{st.date=v;st.time=null;renderDays();loadDay()});
+pick('#times',v=>{st.time=+v;renderTimes()});
+const err=t=>{$('#err').innerHTML=t?`<div class="msg">${esc(t)}</div>`:''};
+let busyGo=false;
+$('#go').addEventListener('click',async()=>{
+ if(busyGo)return;err('');
+ const s=sv(st.sv);const name=$('#fn').value.trim(),phone=$('#fp').value.trim(),email=$('#fe').value.trim();
+ if(!s)return err('Válassz szolgáltatást.');if(st.time===null)return err('Válassz időpontot.');
+ if(name.length<2)return err('Add meg a neved.');if(phone.replace(/\D/g,'').length<9)return err('Adj meg egy érvényes telefonszámot.');
+ if(email&&!/^\S+@\S+\.\S+$/.test(email))return err('Az e-mail cím formátuma hibás.');
+ busyGo=true;$('#go').textContent='Foglalás…';
+ try{
+  st.busy=await S.slots(st.date);const who=whoFree(st.time,s.m);
+  if(!who){renderTimes();throw new Error('Ezt az időpontot közben valaki lefoglalta. Válassz másikat.')}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);const code=Math.random().toString(36).slice(2,6).toUpperCase();
+  const sl=[];for(let k=0;k<s.m;k+=30){const t=st.time+k;sl.push({id:`${st.date}_${who}_${hm(t).replace(':','')}`,date:st.date,stylist:who,t})}
+  const b={id,code,date:st.date,t:st.time,stylist:who,service:s.id,svName:s.n,dur:s.m,price:s.p,name,phone,email,note:$('#fm').value.trim(),created:new Date().toISOString(),slots:sl.map(x=>x.id)};
+  await S.put(b,sl);
+  const d=pd(st.date);
+  $('#flow').hidden=true;$('#done').hidden=false;
+  $('#done').innerHTML=`<div class="ok"><p>Köszönjük, ${esc(name)}! A foglalásod rögzítettük.</p><div class="code">${esc(code)}</div><p class="note">foglalási kód</p><p><b>${esc(s.n)}</b><br>${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. (${DN[d.getDay()]}) ${hm(st.time)}–${hm(st.time+s.m)}<br>Fodrász: ${esc(stn(who))} · ${ft(s.p)}</p><p class="note">Lemondás vagy módosítás: +36 30 123 4567</p><button class="btn" id="again" type="button">Új foglalás</button></div>`;
+  $('#again').onclick=()=>{$('#done').hidden=true;$('#flow').hidden=false;st.time=null;$('#f').reset();loadDay()};
+ }catch(e){err(e.message||'Nem sikerült menteni. Próbáld újra.')}
+ busyGo=false;$('#go').textContent='Foglalás véglegesítése';
+});
+
+/* admin */
+$('#ad').value=ymd(today);
+async function loadAdmin(){
+ const date=$('#ad').value;if(!date)return;$('#cols').innerHTML='<p class="note">Betöltés…</p>';
+ let list;try{list=await S.bookings(date)}catch(e){$('#kpi').innerHTML='';$('#cols').innerHTML='<p class="msg">A foglalások részleteit csak a szalon tulajdonosa és szerkesztői láthatják.</p>';return}
+ list.sort((a,b)=>a.t-b.t);
+ $('#kpi').innerHTML=`<div><b>${list.length}</b>foglalás</div><div><b>${ft(list.reduce((a,b)=>a+(+b.price||0),0))}</b>várható bevétel</div><div><b>${list.reduce((a,b)=>a+(+b.dur||0),0)/60} óra</b>lefoglalt munkaidő</div>`;
+ $('#cols').innerHTML=ST.map(t=>{const mine=list.filter(b=>b.stylist===t.id);return`<div class="col"><h3>${t.n}</h3>${mine.length?mine.map(b=>`<div class="bk"><span class="t">${hm(+b.t)}</span><div><b>${esc(b.svName)}</b> · ${esc(b.dur)}p<br>${esc(b.name)} · <a href="tel:${esc(b.phone)}" style="color:inherit">${esc(b.phone)}</a>${b.email?'<br><small>'+esc(b.email)+'</small>':''}${b.note?'<br><small>„'+esc(b.note)+'”</small>':''}<br><small>Kód: ${esc(b.code)} · ${ft(+b.price||0)}</small></div><div class="act"><button type="button" data-del="${esc(b.id)}">Lemondás</button></div></div>`).join(''):'<p class="note">Nincs foglalás.</p>'}</div>`}).join('');
+ $('#cols').onclick=async e=>{const btn=e.target.closest('[data-del]');if(!btn)return;
+  if(!btn.classList.contains('danger')){btn.classList.add('danger');btn.textContent='Biztosan lemondod? Igen';return}
+  const b=list.find(x=>x.id===btn.dataset.del);btn.disabled=true;try{await S.del(b);loadAdmin();if(st.date===date)loadDay()}catch(er){btn.textContent='Nem sikerült';}}
+}
+const shift=n=>{const d=pd($('#ad').value||ymd(today));d.setDate(d.getDate()+n);$('#ad').value=ymd(d);loadAdmin()};
+$('#ad').addEventListener('change',loadAdmin);$('#aprev').onclick=()=>shift(-1);$('#anext').onclick=()=>shift(1);
+function route(){const a=location.hash==='#admin';$('#admin').hidden=!a;$('#site').hidden=a;if(a){scrollTo(0,0);loadAdmin()}}
+addEventListener('hashchange',route);
+renderSvc();renderStf();renderDays();loadDay();route();
+}
+</script>
+<a href="../" class="bcs-back" style="position:fixed;left:12px;bottom:12px;z-index:9999;font:600 13px/1 system-ui,sans-serif;padding:9px 13px;border-radius:999px;background:rgba(20,42,68,.92);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Bronz Csaba portfólió</a>
+</body>
+</html>

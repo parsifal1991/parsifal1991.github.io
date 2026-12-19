@@ -1,0 +1,839 @@
+/* Bronz Csaba – portfólió
+   Színek: Godot-kék, éjkék, korall. Betűk: Chakra Petch (címek), Inter (szöveg). */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f7fb, #0a121b);
+  --card: light-dark(#fff, #122130);
+  --ink: light-dark(#0f1a24, #e8eef4);
+  --muted: light-dark(#4a5a6a, #9fb0c0);
+  --line: light-dark(#dbe3ec, #22384a);
+  --blue: #478cbf;
+  --deep: #0d1f30;
+  --accent: #ff6b4a;
+  --gold: #ffd36b;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 72px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 Inter, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Chakra Petch", Inter, sans-serif;
+  line-height: 1.08;
+  text-wrap: balance;
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(32px, 4.4vw, 48px);
+  margin-bottom: 12px;
+}
+
+a { color: inherit; }
+
+.band { padding: clamp(40px, 6vw, 96px) max(5vw, 16px); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+
+.lead {
+  color: var(--muted);
+  max-width: 62ch;
+  margin: 0 0 32px;
+  font-size: 17px;
+}
+
+.kicker {
+  font: 600 15px "Chakra Petch", sans-serif;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Navigáció ---------- */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--deep) 90%, transparent);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+nav .wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 10px max(5vw, 16px);
+}
+
+.logo {
+  font: 700 20px "Chakra Petch", sans-serif;
+  text-decoration: none;
+  margin-right: auto;
+}
+.logo b { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 2px 20px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  opacity: .85;
+  font-size: 15px;
+  padding: 10px 0;
+}
+.nav-links a:hover {
+  opacity: 1;
+  color: #ffd2c7;
+}
+
+/* ---------- Nyitókép ---------- */
+
+.hero {
+  background:
+    radial-gradient(1200px 500px at 80% 0%, #1f5683 0%, transparent 60%),
+    linear-gradient(180deg, #081624 0%, #123553 60%, #2a6797 100%);
+  color: #fff;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.hero .wrap { display: grid; gap: 8px; }
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.role {
+  font: 600 clamp(18px, 2.2vw, 23px) "Chakra Petch", sans-serif;
+  color: #ffd2c7;
+  margin: 12px 0 16px;
+}
+
+.hero p {
+  max-width: 58ch;
+  color: #d6e4f0;
+  margin: 0 0 26px;
+  font-size: 18px;
+}
+
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, .7);
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(255, 107, 74, .35);
+}
+
+.btn:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffd2c7;
+  outline-offset: 3px;
+}
+
+.stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.stat {
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: #e6f0f8;
+}
+.stat b { color: var(--gold); font-family: "Chakra Petch"; }
+
+.scene { width: 100%; height: auto; display: block; margin-top: 8px; }
+
+.twinkle { animation: twinkle 3s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: .25; } }
+
+.rover { animation: drive 14s ease-in-out infinite alternate; }
+@keyframes drive { to { transform: translateX(160px); } }
+
+/* ---------- Játékok ---------- */
+
+.games {
+  background-color: #0b1724;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(71, 140, 191, .18), transparent 40%),
+    radial-gradient(circle at 90% 70%, rgba(255, 107, 74, .10), transparent 40%);
+  color: #e8eef4;
+}
+.games .lead { color: #a9bccd; }
+
+.game-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #11263a;
+  border: 1px solid #1f3b54;
+  margin-bottom: 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.game-card:nth-of-type(even) .game-art { order: 2; }
+
+.game-art {
+  position: relative;
+  min-height: 320px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2%;
+  padding: 30px 20px 34px;
+  overflow: hidden;
+}
+
+.game-art.moon {
+  background:
+    radial-gradient(circle at 78% 22%, #7cc4f0 0, #2f6fa8 34px, #173f66 46px, transparent 47px),
+    radial-gradient(1.6px 1.6px at 20% 30%, #fff 50%, transparent),
+    radial-gradient(1.6px 1.6px at 45% 15%, #fff 50%, transparent),
+    radial-gradient(1.6px 1.6px at 60% 40%, #fff 50%, transparent),
+    radial-gradient(1.6px 1.6px at 12% 55%, #fff 50%, transparent),
+    radial-gradient(140% 38% at 50% 100%, #b9c3cd 0 70%, transparent 71%),
+    linear-gradient(#071321, #1b4568);
+}
+
+.game-art.forest {
+  background:
+    radial-gradient(140% 38% at 50% 100%, #2d5a2b 0 70%, transparent 71%),
+    radial-gradient(circle at 20% 20%, rgba(255, 211, 107, .25), transparent 30%),
+    linear-gradient(#170f2b, #2b2347 60%, #1b3a26);
+}
+
+.game-art img {
+  position: relative;
+  width: auto;
+  max-width: 30%;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .45));
+  transition: transform .4s;
+}
+.game-card:hover .game-art img { transform: translateY(-6px); }
+
+.game-art .big { height: clamp(140px, 18vw, 210px); }
+.game-art .mid { height: clamp(90px, 11vw, 130px); }
+.game-art .small { height: clamp(60px, 7vw, 84px); }
+
+.badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(0, 0, 0, .45);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #fff;
+  border-radius: 99px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.badge.playable { background: var(--accent); border-color: var(--accent); }
+
+.game-info {
+  padding: clamp(22px, 3vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.game-info h3 { font-size: clamp(28px, 3.2vw, 38px); color: #fff; }
+.game-info .subtitle { color: #ffd2c7; font: 600 15px "Chakra Petch", sans-serif; }
+.game-info p { margin: 0; color: #c5d5e3; }
+.game-info ul { margin: 0; padding-left: 20px; color: #c5d5e3; }
+.game-info li { margin: 3px 0; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--blue) 16%, transparent);
+  color: light-dark(#22577f, #a9d2f0);
+}
+.games .tag { background: rgba(255, 255, 255, .08); color: #cfe3f3; }
+
+.progress { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #a9bccd; }
+.progress .bar {
+  flex: 1;
+  max-width: 220px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .12);
+  overflow: hidden;
+}
+.progress .bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--accent));
+}
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+
+.btn-ghost {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 2px solid #3a5d7c;
+  background: transparent;
+  color: #e8eef4;
+  font: 600 15px Inter, sans-serif;
+  cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--blue); background: rgba(71, 140, 191, .15); }
+
+.demo-note { font-size: 13px; color: #8fa6ba; }
+
+@media (max-width: 820px) {
+  .game-card { grid-template-columns: minmax(0, 1fr); }
+  .game-card:nth-of-type(even) .game-art { order: 0; }
+  .game-art { min-height: 240px; }
+}
+
+/* ---------- Weboldalak ---------- */
+
+.web-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+}
+
+.web-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s, box-shadow .2s;
+}
+.web-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(15, 26, 36, .14);
+}
+.web-card.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+
+.browser-frame { background: light-dark(#e7edf3, #0d1822); padding: 14px 14px 0; }
+.featured .browser-frame { padding: 22px 22px 0; }
+
+.browser {
+  background: light-dark(#fff, #1b2c3c);
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, .08);
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.browser-bar i:nth-child(2) { background: #febc2e; }
+.browser-bar i:nth-child(3) { background: #28c840; }
+.browser-bar span {
+  margin-left: 10px;
+  flex: 1;
+  font-size: 12px;
+  color: var(--muted);
+  background: light-dark(#f1f4f8, #122130);
+  border-radius: 6px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1184 / 609;
+  object-fit: cover;
+  object-position: top;
+}
+
+.web-info { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.web-info h3 { font-size: 25px; }
+.featured .web-info h3 { font-size: clamp(28px, 3vw, 36px); }
+.web-info .subtitle { color: var(--blue); font: 600 15px "Chakra Petch", sans-serif; }
+.web-info p { margin: 0; color: var(--muted); }
+.web-info ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.web-info li { margin: 3px 0; }
+
+.btn-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.btn-open:hover { background: #3a78a6; }
+
+.btn-details {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 2px solid var(--blue);
+  background: transparent;
+  color: inherit;
+  font: 600 15px Inter, sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  .web-card.featured { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Projekt-részletek ablak ---------- */
+
+dialog {
+  width: min(940px, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  border: 0;
+  border-radius: 20px;
+  padding: 0;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+}
+dialog::backdrop { background: rgba(6, 12, 20, .78); }
+
+.dialog-head {
+  background: var(--deep);
+  color: #fff;
+  padding: 24px 26px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.dialog-head h3 { font-size: clamp(26px, 3.4vw, 34px); margin: 4px 0; padding-right: 50px; }
+.dialog-head p { margin: 0; color: #cfe0ee; }
+.dialog-label { font: 600 14px "Chakra Petch", sans-serif; color: #ffd2c7; }
+
+.btn-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.dialog-body { padding: 22px 26px 28px; display: grid; gap: 22px; }
+.dialog-body h4 { font-size: 18px; margin: 0 0 8px; }
+.dialog-body ul { margin: 0; padding-left: 20px; }
+.dialog-body li { margin: 4px 0; }
+
+.two-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+
+.gallery {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 14px;
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  border-radius: 14px;
+}
+.gallery figure { flex: none; margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+.gallery img {
+  height: 110px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+.code-file { font: 400 14px Inter; color: var(--muted); }
+
+pre {
+  background: #0d1a26;
+  color: #d7e6f3;
+  border-radius: 12px;
+  padding: 16px;
+  font: 13.5px/1.5 ui-monospace, Consolas, monospace;
+  margin: 0;
+  overflow-x: auto;
+}
+
+.btn-copy-code {
+  float: right;
+  font: 600 13px Inter, sans-serif;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  border-left: 3px solid var(--blue);
+  padding-left: 12px;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .two-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Játék-demó ablak ---------- */
+
+#game-dialog { width: min(1100px, 100vw - 16px); background: #050b12; color: #fff; }
+
+.game-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #0d1f30;
+}
+.game-head h3 { font-size: 20px; flex: 1; }
+.game-head .btn-close { position: static; flex: none; }
+
+.stage {
+  position: relative;
+  background: #000;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100dvh - 140px);
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(5, 11, 18, .82);
+  overflow: auto;
+}
+.overlay[hidden] { display: none; }
+.overlay h4 { font-size: clamp(24px, 4vw, 40px); }
+.overlay p { margin: 0; max-width: 52ch; color: #cfe0ee; }
+
+.controls-help { font-size: 14px; color: #a9bccd; max-width: 60ch; }
+.controls-help kbd {
+  background: #1d3347;
+  border: 1px solid #33506a;
+  border-radius: 5px;
+  padding: 1px 7px;
+  font: 600 13px Inter;
+  color: #fff;
+}
+
+.choices { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.choice {
+  width: min(190px, 42vw);
+  min-height: 110px;
+  border-radius: 14px;
+  border: 2px solid #33506a;
+  background: #11263a;
+  color: #fff;
+  font: 600 15px Inter, sans-serif;
+  cursor: pointer;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.choice img { height: 64px; }
+.choice small { font-weight: 400; color: #a9bccd; font-size: 13px; }
+.choice:hover,
+.choice:focus-visible { border-color: var(--accent); background: #1a3550; }
+
+.game-foot {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #8fa6ba;
+  background: #0d1f30;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.game-foot .spacer { flex: 1; }
+
+.btn-tool {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #33506a;
+  background: #11263a;
+  color: #fff;
+  font: 600 14px Inter;
+  cursor: pointer;
+}
+
+/* ---------- Tudás ---------- */
+
+.skills { background: var(--card); border-block: 1px solid var(--line); }
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 20px;
+}
+.skill-grid > div {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+.skill-grid h3 { font-size: 20px; margin-bottom: 10px; color: light-dark(#22577f, #a9d2f0); }
+.skill-grid ul { list-style: none; margin: 0; padding: 0; }
+.skill-grid li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.skill-grid li:last-child { border: 0; }
+
+/* ---------- Tapasztalat ---------- */
+
+.timeline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.timeline h3 { font-size: 22px; margin-bottom: 14px; }
+.timeline h3.spaced { margin-top: 18px; }
+
+.item { position: relative; padding: 0 0 18px 22px; border-left: 2px solid var(--line); }
+.item::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.item.current::before { background: var(--accent); }
+.item b { display: block; }
+.item span { color: var(--muted); font-size: 15px; }
+.item .when {
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: light-dark(#22577f, #a9d2f0);
+}
+
+@media (max-width: 760px) {
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Kapcsolat ---------- */
+
+.contact { background: linear-gradient(135deg, #2a6797, var(--blue)); color: #fff; }
+.contact .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+}
+.contact p { color: #eaf3fa; max-width: 52ch; font-size: 17px; }
+
+.contact-list { display: grid; gap: 12px; }
+.contact-list div { background: rgba(255, 255, 255, .14); border-radius: 14px; padding: 14px 18px; }
+.contact-list small { display: block; opacity: .8; font-size: 13px; }
+.contact-list a,
+.contact-list strong { font-weight: 600; font-size: 17px; overflow-wrap: anywhere; }
+
+.btn-copy {
+  font: 600 14px Inter, sans-serif;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+footer {
+  background: var(--deep);
+  color: #9fb0c0;
+  text-align: center;
+  font-size: 14px;
+  padding: 22px 16px;
+}
+footer p { margin: 4px 0; }
+
+@media (max-width: 760px) {
+  .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- 2026-12 frissítés: közös munka, finomítások ---------- */
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 10px; }
+.skip:focus { left: 12px; }
+
+.hero { padding-top: clamp(40px, 6vw, 80px); }
+.hero h1 { letter-spacing: -.02em; }
+.hero-text { position: relative; z-index: 1; }
+
+.duo { display: inline-flex; flex: none; }
+.duo i {
+  font: 700 11px/1 "Chakra Petch", sans-serif; font-style: normal;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--blue); color: #fff; border: 2px solid #0d1f30;
+}
+.duo i + i { margin-left: -8px; background: var(--accent); }
+
+.duo-chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 5px 14px 5px 5px; margin-bottom: 18px;
+  border-radius: 99px; font-size: 14px; font-weight: 600;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2);
+}
+
+.signal path { animation: ping 2.4s ease-out infinite; }
+.signal path + path { animation-delay: .4s; }
+@keyframes ping { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+
+.credit {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; font-weight: 600; color: var(--muted);
+}
+.games .credit { color: #a9bccd; }
+.credit .duo i { width: 24px; height: 24px; font-size: 10px; border-color: transparent; }
+.games .credit .duo i { border-color: #11263a; }
+
+/* Így dolgozunk */
+.collab { background: #0d1f30; color: #e8eef4; }
+.collab .lead { color: #b9cad9; }
+.collab .kicker { color: var(--gold); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.side { border-radius: 20px; padding: clamp(22px, 3vw, 32px); }
+.side.me { background: #173a5a; border: 1px solid #2a5a85; }
+.side.ai { background: #3a1f22; border: 1px solid #7a3a30; }
+.who { display: flex; align-items: center; gap: 12px; font: 700 21px "Chakra Petch", sans-serif; margin-bottom: 12px; }
+.avatar {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 15px; background: var(--blue); color: #fff;
+}
+.ai .avatar { background: var(--accent); }
+.side ul { margin: 0; padding: 0; list-style: none; }
+.side li { padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, .1); color: #dbe6ef; }
+
+.flow {
+  list-style: none; padding: 0; margin: 28px 0 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+}
+.flow li {
+  position: relative; padding: 16px 18px; border-radius: 14px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
+  display: grid; gap: 2px;
+}
+.flow b { font: 700 19px "Chakra Petch", sans-serif; color: #fff; }
+.flow span { font-size: 14px; color: #a9bccd; }
+.flow li:nth-child(1), .flow li:nth-child(4) { border-color: #2a5a85; }
+.flow li:nth-child(3) { border-color: #7a3a30; }
+
+.aim {
+  margin: 26px 0 0; padding: 16px 20px; max-width: 75ch;
+  border-left: 4px solid var(--gold); background: rgba(255, 211, 107, .08);
+  border-radius: 0 12px 12px 0; color: #f1e6c8;
+}
+
+@media (max-width: 820px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Korábbi munkák lenyitható */
+.older summary {
+  cursor: pointer; font-weight: 600; color: var(--blue);
+  padding: 8px 0 14px 22px; min-height: 44px; list-style-position: inside;
+}
+
+footer .foot-duo { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; flex-wrap: wrap; }
+.web-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.duo i { font-size: 10px; }
+@media (max-width: 600px) {
+  .nav-links { flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 18px; scrollbar-width: none; }
+  .nav-links a { flex: none; }
+}
+
+/* jól látható megnyitás gomb */
+.btn-open { font-size: 15px; padding: 11px 18px; }
+.browser a { display: block; }
+.browser a img { transition: transform .2s; }
+.browser a:hover img { transform: scale(1.02); }
