@@ -143,7 +143,7 @@ nav.top a{flex:none;color:var(--y);text-decoration:none;padding:9px 13px;border-
 nav.top a:hover{border-color:var(--trim2);background:rgba(200,162,74,.1)}
 </style>
 <nav class="top" aria-label="Sections"><div class="wrap">
-  <a href="#tier" data-t="nTier">Tier list</a><a href="#builds" data-t="nBuilds">Buildek</a><a href="#classes" data-t="nClasses">Kasztok</a><a href="#compare" data-t="nCompare">Összehasonlítás</a><a href="#finder" data-t="nFinder">Kasztválasztó</a><a href="#races" data-t="nRaces">Fajok</a><a href="#matrix" data-t="nMatrix">Táblázat</a><a href="#dungeons" data-t="nDung">Dungeonok</a><a href="#sources" data-t="nSrc">Források</a>
+  <a href="#tier" data-t="nTier">Tier list</a><a href="#builds" data-t="nBuilds">Buildek</a><a href="#talents" data-t="nTal">Talentek</a><a href="#classes" data-t="nClasses">Kasztok</a><a href="#compare" data-t="nCompare">Összehasonlítás</a><a href="#finder" data-t="nFinder">Kasztválasztó</a><a href="#races" data-t="nRaces">Fajok</a><a href="#matrix" data-t="nMatrix">Táblázat</a><a href="#dungeons" data-t="nDung">Dungeonok</a><a href="#sources" data-t="nSrc">Források</a>
 </div></nav>
 
 <style>
@@ -256,6 +256,37 @@ summary::-webkit-details-marker{display:none}summary::before{content:"▸";margi
 @media(max-width:420px){.pc{grid-template-columns:1fr}}
 .disc{color:var(--mute);font-size:14px;margin-top:14px}
 </style>
+<section class="band" id="talents"><div class="wrap">
+  <h2 data-t="talH">Talentfák – hova kerülnek a pontok</h2><svg class="orn"><use href="#orn"/></svg>
+  <p class="lead" data-t="talLead"></p>
+  <div class="pors" id="tpors" role="group" aria-label="Class"></div>
+  <div id="tbody"></div>
+</div></section>
+<style>
+#talents{background:rgba(0,0,0,.12)}
+.tbtns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tbtns .btn{font-size:14px}
+.tsum{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin:0 0 14px;color:var(--mute)}
+.tsum h3{font:800 24px Cinzel,serif;color:var(--c)}.tsum a{color:var(--y);min-height:44px;display:inline-flex;align-items:center}
+.tt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:900px){.tt3{grid-template-columns:minmax(0,1fr)}}
+.tree{background:linear-gradient(180deg,var(--stone2),var(--stone));border:2px solid var(--trim2);border-radius:8px;padding:12px;box-shadow:inset 0 0 0 1px #000}
+.tree.zero{opacity:.6}
+.treeh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--trim2);padding-bottom:6px;margin-bottom:6px}
+.treeh b{font:800 18px Cinzel,serif;color:var(--y)}.treeh span{color:var(--mute);font-size:14px}
+.trw{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-top:1px dashed #2c2a44}
+.trw:nth-child(2){border-top:0}
+.trn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#2a2440;color:var(--mute);font:700 12px "Alegreya Sans",sans-serif;border:1px solid #5a4a2a;margin-top:5px}
+.tcs{display:flex;flex-wrap:wrap;gap:6px}
+.tcell{flex:1 1 130px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:6px 8px;border-radius:5px;border:1px solid #33304a;background:#12101a;color:#86819c;font-size:13px;line-height:1.25}
+.tcell b{font:700 12px ui-monospace,Consolas,monospace;color:#5f5b78;white-space:nowrap}
+.tcell.on{border-color:var(--trim);background:#2a1d0c;color:#ffe2a0}
+.tcell.on b{color:var(--y)}.tcell.max b{color:var(--up)}
+.tcell.key{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 0 12px rgba(255,209,0,.3)}
+.tlbtns{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:6px}
+.tlbtns .btn{font-size:14px;min-height:40px;padding:6px 12px}
+</style>
+
 <section class="band" id="classes"><div class="wrap">
   <h2 data-t="classH">Kasztok – miben erősek?</h2><svg class="orn"><use href="#orn"/></svg>
   <p class="lead" data-t="classLead">Mind a kilenc kasztnál egy pókhálóábra mutatja, mennyire jó egyedül fejlődni, csapatban, dungeonban, raidben és PvP-ben, valamint mennyire kezdőbarát (1–5 skála). A részletekben a specek, az előnyök és a hátrányok is ott vannak.</p>
@@ -420,7 +451,7 @@ axes:["Solo fejlődés","Csoport","Dungeon","Raid","PvP","Kezdőbarát"],sortAlp
 q:{"S+":"Artifact","S":"Legendás","A":"Epikus","B":"Ritka","C":"Nem mindennapi","D":"Közönséges"},
 notes:{dps:"Négy közösségi tier list átlaga (S=5 … D=1), 1.60.1-es patch, frissítve 2026. december 4.",tank:"Négy közösségi tier list átlaga, 1.60.1-es patch, frissítve 2026. december 4.",heal:"Négy közösségi tier list átlaga, 1.60.1-es patch, frissítve 2026. december 4.",pvp:"Conquest Capped PvP-rangsor 60-as szintre, frissítve 2026. december 4.",lvl:"Szintezési rangsor 1–60-ig (solo sebesség és biztonság), frissítve 2026. november 14."},
 roles:{T:"Tank",H:"Healer",M:"Közelharci DPS",R:"Távolsági DPS"},whyTop:"Legjobb találat:",
-bt:{all:"Mind",lvl:"Szintezés",dps:"DPS",tank:"Tank",heal:"Healer",pvp:"PvP"},bTitle:{lvl:"Szintezés 1–60",dps:"Raid és dungeon (60)",tank:"Tankolás (60)",heal:"Gyógyítás (60)",pvp:"PvP (60)"},keyT:"Kulcstalentek",statT:"Stat-prioritás",rotT:"Rotáció (egy célpont)",pts:"pont",srcTs:"Forrás: Timesaver, 1.60.1 · talentek: dec. 19-i állapot",fullT:"Teljes talentlista – hova hány pont",tlHint:"Fentről lefelé haladj. A szám a talentfa sora: egy új sor akkor nyílik meg, ha abban a fában már 5 ponttal többet költöttél. A kiemelt sorok a kulcstalentek.",calc:"Megnyitás a talentkalkulátorban ↗",ptsW:"pont",rowW:"sor",srcRb:"Forrás: RankedBoost, nov. 22."},
+bt:{all:"Mind",lvl:"Szintezés",dps:"DPS",tank:"Tank",heal:"Healer",pvp:"PvP"},bTitle:{lvl:"Szintezés 1–60",dps:"Raid és dungeon (60)",tank:"Tankolás (60)",heal:"Gyógyítás (60)",pvp:"PvP (60)"},keyT:"Kulcstalentek",statT:"Stat-prioritás",rotT:"Rotáció (egy célpont)",pts:"pont",srcTs:"Forrás: Timesaver, 1.60.1 · talentek: dec. 19-i állapot",fullT:"Teljes talentlista – hova hány pont",tlHint:"Fentről lefelé haladj. A szám a talentfa sora: egy új sor akkor nyílik meg, ha abban a fában már 5 ponttal többet költöttél. A kiemelt sorok a kulcstalentek.",calc:"Megnyitás a talentkalkulátorban ↗",ptsW:"pont",rowW:"sor",nTal:"Talentek",talH:"Talentfák – hova kerülnek a pontok",talLead:"Válassz kasztot és buildet: mindhárom talentfát sorról sorra látod, a kiválasztott talentek aranyszínűek, mellettük a pontszám. A zöld szám azt jelenti, hogy a talent maxon van, a ★ a kulcstalenteket jelöli. A fa sorai felülről lefelé nyílnak meg, soronként 5 ponttal.",openTree:"Talentfa megnyitása",tcalc:"Ugyanez a Timesaver kalkulátorában ↗",selBuild:"Build:",srcRb:"Forrás: RankedBoost, nov. 22."},
 en:{title:"Azeroth Guide",subtitle:"World of Warcraft: Forever",intro:"The original Azeroth reborn. Tier lists, builds for every spec, a class finder, every race with its racials, and a full dungeon and raid guide.",fLevel:"level cap · 51 talent points",fRace:"classes · specs",fDung:"dungeons, 9 of them new",fRaid:"player raids",fCd:"until raids open (9 Dec, 23:00 UTC)",nTier:"Tier list",nBuilds:"Builds",nClasses:"Classes",nCompare:"Compare",nFinder:"Class finder",nRaces:"Races",nMatrix:"Table",nDung:"Dungeons",nSrc:"Sources",
 tierH:"Current tier lists",tierLead:"Five rankings in one place, coloured by WoW item quality: legendary, epic, rare, uncommon. A lower tier doesn't make a spec unplayable.",tabLvl:"Levelling",warnH:"Still a forecast",warn:"Raids only open on 9 December, so the PvE ranking is sure to shift once raiding starts.",tunH:"Latest tuning: 4 & 7 Dec",tunNote:"This tuning isn't reflected in the tier lists yet.",
 bH:"Builds – talents, stats, rotation",bLead:"Pick a class. Every build shows the full 51-point talent setup: which tree, which row and how many points go into each talent. Plus key talents, stat priority and rotation, and one levelling and one PvP build per class.",bNote:"Every build is Timesaver's recommendation. The full talent lists come from the Timesaver talent calculator (trees read from the game client and checked on 16 December, retrieved 19 December); stats and rotations come from their spec guides (5–6 December).",
@@ -434,7 +465,7 @@ axes:["Solo levelling","Group play","Dungeon","Raid","PvP","Beginner-friendly"],
 q:{"S+":"Artifact","S":"Legendary","A":"Epic","B":"Rare","C":"Uncommon","D":"Common"},
 notes:{dps:"Average of four community tier lists (S=5 … D=1), patch 1.60.1, updated 4 December 2026.",tank:"Average of four community tier lists, patch 1.60.1, updated 4 December 2026.",heal:"Average of four community tier lists, patch 1.60.1, updated 4 December 2026.",pvp:"Conquest Capped level-60 PvP ranking, updated 4 December 2026.",lvl:"Levelling ranking for 1–60 (solo speed and safety), updated 14 November 2026."},
 roles:{T:"Tank",H:"Healer",M:"Melee DPS",R:"Ranged DPS"},whyTop:"Best match:",
-bt:{all:"All",lvl:"Levelling",dps:"DPS",tank:"Tank",heal:"Healer",pvp:"PvP"},bTitle:{lvl:"Levelling 1–60",dps:"Raid & dungeon (60)",tank:"Tanking (60)",heal:"Healing (60)",pvp:"PvP (60)"},keyT:"Key talents",statT:"Stat priority",rotT:"Rotation (single target)",pts:"pts",srcTs:"Source: Timesaver, 1.60.1 · talents as of 19 Dec",fullT:"Full talent list – where every point goes",tlHint:"Work from top to bottom. The number is the tree row: a new row unlocks for every 5 points spent in that tree. Highlighted rows are the key talents.",calc:"Open in the talent calculator ↗",ptsW:"points",rowW:"row",srcRb:"Source: RankedBoost, 22 Nov"}};
+bt:{all:"All",lvl:"Levelling",dps:"DPS",tank:"Tank",heal:"Healer",pvp:"PvP"},bTitle:{lvl:"Levelling 1–60",dps:"Raid & dungeon (60)",tank:"Tanking (60)",heal:"Healing (60)",pvp:"PvP (60)"},keyT:"Key talents",statT:"Stat priority",rotT:"Rotation (single target)",pts:"pts",srcTs:"Source: Timesaver, 1.60.1 · talents as of 19 Dec",fullT:"Full talent list – where every point goes",tlHint:"Work from top to bottom. The number is the tree row: a new row unlocks for every 5 points spent in that tree. Highlighted rows are the key talents.",calc:"Open in the talent calculator ↗",ptsW:"points",rowW:"row",nTal:"Talents",talH:"Talent trees – where the points go",talLead:"Pick a class and a build to see all three talent trees row by row. Chosen talents are gold with their points next to them; a green number means the talent is maxed and ★ marks the key talents. Rows unlock from top to bottom, one every 5 points.",openTree:"Open talent tree",tcalc:"Same build in the Timesaver calculator ↗",selBuild:"Build:",srcRb:"Source: RankedBoost, 22 Nov"}};
 
 const C={
 WA:{hu:"Harcos",en:"Warrior",c:"#c69b6d",r:"TM",s:[2,5,5,5,2,2],b:"Fury / Protection",arm:["Lemez","Plate"],res:["Düh (Rage)","Rage"],sp:[["Arms","M"],["Fury","M"],["Protection","T"]],
@@ -550,13 +581,27 @@ function drawTier(){
 }
 
 const CLS={WA:"warrior",PA:"paladin",HU:"hunter",RO:"rogue",PR:"priest",SH:"shaman",MA:"mage",WL:"warlock",DR:"druid"};
-function fullList(k,code,keys){
+function fullList(k,code,keys,bi){
   const p=(code+"--").split("-");
   const trees=TT[k].map(([tn,tl],x)=>{const rows=tl.map(([n,mx,rq],y)=>[n,+(p[x][y]||0),mx,rq]).filter(r=>r[1]);return [tn,rows,rows.reduce((a,r)=>a+r[1],0)]}).filter(t=>t[2]);
   const u="https://timesaver.gg/tools/wow-forever/talent-calculator/"+CLS[k]+"?b="+code;
   return `<details class="tl"><summary>${T[L].fullT}</summary><p class="tlhint">${T[L].tlHint}</p>
    ${trees.map(([tn,rows,tot])=>`<div class="tlt"><div class="tlh"><b>${tn}</b><span>${tot} ${T[L].ptsW}</span></div><ul>${rows.map(([n,v,mx,rq])=>`<li class="${keys.includes(n)?"k":""}"><span class="rw" title="${rq/5+1}. ${T[L].rowW}">${rq/5+1}</span><span class="tn">${n}</span><span class="rk${v===mx?" full":""}">${v}/${mx}</span></li>`).join("")}</ul></div>`).join("")}
-   <a class="calc" href="${u}" target="_blank" rel="noopener">${T[L].calc}</a></details>`;
+   <div class="tlbtns"><button class="btn" data-open="${k}|${bi}">${T[L].openTree}</button><a class="calc" href="${u}" target="_blank" rel="noopener">${T[L].calc}</a></div></details>`;
+}
+
+let tcl="WA",tbi=1;
+function drawTalents(){
+  $("#tpors").innerHTML=ORDER.map(k=>`<button class="por" data-tc="${k}" aria-pressed="${k===tcl}" style="--c:${C[k].c}"><span class="ring">${ic(k)}</span>${nm(k)}</button>`).join("");
+  const X=B[tcl];if(!X.b[tbi])tbi=0;
+  const [ty,sp,split,keys,,,,code]=X.b[tbi];
+  const p=(code+"--").split("-");
+  const u="https://timesaver.gg/tools/wow-forever/talent-calculator/"+CLS[tcl]+"?b="+code;
+  const trees=TT[tcl].map(([tn,tl],x)=>{const rows=[];tl.forEach(([n,mx,rq],y)=>{const r=rq/5;(rows[r]=rows[r]||[]).push([n,+(p[x][y]||0),mx])});return [tn,rows,split[x]]});
+  $("#tbody").innerHTML=`<div class="tbtns" role="group" aria-label="${T[L].selBuild}">${X.b.map((b,i)=>`<button class="btn" data-tb="${i}" aria-pressed="${i===tbi}">${T[L].bt[b[0]]} · ${b[1]} · ${b[2].join("/")}</button>`).join("")}</div>
+   <div class="tsum" style="--c:${C[tcl].c}"><h3>${sp}</h3><span>${T[L].bTitle[ty]} · ${split.join("/")} · 51 ${T[L].ptsW}</span><a href="${u}" target="_blank" rel="noopener">${T[L].tcalc}</a></div>
+   <div class="tt3">${trees.map(([tn,rows,tot])=>`<div class="tree${tot?"":" zero"}"><div class="treeh"><b>${tn}</b><span>${tot} ${T[L].ptsW}</span></div>
+     ${rows.map((r,ri)=>`<div class="trw"><span class="trn" title="${ri+1}. ${T[L].rowW}">${ri+1}</span><div class="tcs">${r.map(([n,v,mx])=>`<span class="tcell${v?" on":""}${v===mx?" max":""}${v&&keys.includes(n)?" key":""}">${v&&keys.includes(n)?"★ ":""}${n}<b>${v}/${mx}</b></span>`).join("")}</div></div>`).join("")}</div>`).join("")}</div>`;
 }
 
 function drawBuilds(){
@@ -567,12 +612,12 @@ function drawBuilds(){
   const list=X.b.filter(b=>bf==="all"||b[0]===bf);
   $("#bbody").innerHTML=`<div class="bhead" style="--c:${c.c}"><h3>${nm(bc)}</h3><span>${X.t.join(" · ")}</span></div>
    <div class="bftabs" role="group" aria-label="Build type">${types.map(t=>`<button class="btn" data-bf="${t}" aria-pressed="${t===bf}">${T[L].bt[t]}</button>`).join("")}</div>
-   <div class="bgrid">${list.map(([ty,sp,split,keys,st,rot,src,code])=>{const tot=split.reduce((a,b)=>a+b,0);return `<article class="parch">
+   <div class="bgrid">${list.map(([ty,sp,split,keys,st,rot,src,code],n)=>{const bi=X.b.indexOf(list[n]);const tot=split.reduce((a,b)=>a+b,0);return `<article class="parch">
     <span class="ptag ${ty}">${T[L].bt[ty]}</span><h4>${sp}</h4><div style="font:500 14px 'Alegreya Sans',sans-serif;color:#6a4a20">${T[L].bTitle[ty]} · ${split.join("/")}</div>
     <div class="split" role="img" aria-label="${X.t.map((t,i)=>t+" "+split[i]).join(", ")}">${split.map(v=>`<i style="width:${v/tot*100}%">${v>=5?v:""}</i>`).join("")}</div>
     <div class="trees">${X.t.map((t,i)=>`<span><b>${split[i]}</b> ${t}</span>`).join("")}</div>
     <div class="pl">${T[L].keyT}</div><div class="talents">${keys.map(k=>`<span class="talent">${k}</span>`).join("")}</div>
-    ${code?fullList(bc,code,keys):""}
+    ${code?fullList(bc,code,keys,bi):""}
     ${st?`<div class="pl">${T[L].statT}</div><div class="stats">${st.map((s,i)=>`${i?"<em>›</em>":""}<span>${s}</span>`).join("")}</div>`:""}
     ${rot?`<div class="pl">${ty==="lvl"?(L==="hu"?"Tipp":"Tip"):T[L].rotT}</div><ol>${rot[L].map(r=>`<li>${r}</li>`).join("")}</ol>`:""}
     <div class="bsrc">${src==="ts"?T[L].srcTs:T[L].srcRb}</div></article>`}).join("")}</div>`;
@@ -658,7 +703,7 @@ function setLang(l){
   document.querySelectorAll("[data-t]").forEach(el=>{const v=T[l][el.dataset.t];if(v!=null)el.textContent=v});
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
   document.title=(l==="hu"?"Azeroth Kalauz":"Azeroth Guide")+" – WoW: Forever";
-  drawTier();drawBuilds();drawClasses();drawCompare();drawFinder();drawRaces();drawMatrix();drawDungeons();countdown();
+  drawTier();drawBuilds();drawTalents();drawClasses();drawCompare();drawFinder();drawRaces();drawMatrix();drawDungeons();countdown();
 }
 
 document.addEventListener("click",e=>{
@@ -667,6 +712,9 @@ document.addEventListener("click",e=>{
   else if(b.dataset.tier){tier=b.dataset.tier;drawTier()}
   else if(b.dataset.bc){bc=b.dataset.bc;bf="all";try{localStorage.setItem("wowBuildCls",bc)}catch(e){}drawBuilds()}
   else if(b.dataset.bf){bf=b.dataset.bf;drawBuilds()}
+  else if(b.dataset.tc){tcl=b.dataset.tc;tbi=B[tcl].b.findIndex(x=>x[0]!=="lvl");if(tbi<0)tbi=0;drawTalents()}
+  else if(b.dataset.tb){tbi=+b.dataset.tb;drawTalents()}
+  else if(b.dataset.open){const [k,i]=b.dataset.open.split("|");tcl=k;tbi=+i;drawTalents();document.getElementById("talents").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
   else if(b.dataset.fac){fac=b.dataset.fac;drawRaces()}
   else if(b.dataset.df){df=b.dataset.df;drawDungeons()}
   else if(b.dataset.q){ans[+b.dataset.q]=+b.dataset.o;try{localStorage.setItem("wowQuiz",JSON.stringify(ans))}catch(e){}drawFinder()}
